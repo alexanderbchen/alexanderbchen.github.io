@@ -5,7 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Research — Alexander B. Chen</title>
-<meta name="description" content="Research and manuscripts by Alexander B. Chen: Anderson localization, a sharp Nesbitt generalization, acute triangulation, the isoperimetric polygon, and modeling work." />
+<meta name="description" content="Research and manuscripts by Alexander B. Chen: Anderson localization, a sharp Nesbitt generalization, acute triangulation, the isoperimetric polygon, and modeling work, including a HiMCM 2026 paper on cooling people in open-air spaces." />
 <meta name="theme-color" content="#f6f7f4" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -116,9 +116,9 @@
               <li><span class="n">2.</span><a href="#independent">Independent projects</a></li>
               <li><span class="n">3.</span><a href="#anderson">Current research - Anderson Localization</a></li>
               <li><span class="n">4.</span><a href="#nesbitt">Current projects - A Generalized Nesbitt's Inequality</a></li>
-              <li><span class="n">5.</span><a href="#modeling">Mathematical Modeling</a></li>
+              <li><span class="n">5.</span><a href="#modeling">Mathematical Modeling - Cooling People, Not the Sky</a></li>
             </ul>
-            <p class="hero-toc-foot">Aside from research publications, another type of project I'm interested in includes writing books, notes, and videos that are featured in <a href="expository.html">Expositories</a>. Two of these results also run live in the <a href="lab.html">Lab</a>.</p>
+            <p class="hero-toc-foot">Aside from research publications, another type of project I'm interested in includes writing books, notes, and videos that are featured in <a href="expository.html">Expositories</a>. Three of these projects also run live in the <a href="lab.html">Lab</a>.</p>
           </nav>
         </div>
       </div>
@@ -299,17 +299,33 @@
     </div>
     <div class="sec-content">
       <p>Take something messy from the real world, decide what actually matters, and write down the smallest model that still behaves like the thing.</p>
+      <p class="subhead">Newest paper &middot; HiMCM 2026, Problem B</p>
+      <p><em>Cooling People, Not the Sky: A physics-based measure of the cooling delivered to people in open-air and semi-open public spaces.</em> Team #19413, HiMCM 2026. Submitted November 2026; result pending.</p>
+      <hr>
+      <p>Picture a bus shelter in Phoenix at four in the afternoon in July: 41&nbsp;&deg;C, an evaporative cooler aimed at three people on a bench, and a light breeze carrying most of that cold air down the street. The usual yardstick, the coefficient of performance, gets places like this backwards. It praises the cooler for chilling air nobody feels and gives a fan a zero for the relief people actually get. That cooler turns 1.2&nbsp;kW of electricity into 43.7&nbsp;kW of cold air, and the three people waiting absorb 0.15&nbsp;kW of it.</p>
+      <p>So we measured the thing a cooler is actually for. A reduced human heat balance turns air temperature, humidity, radiant heat, and wind into a felt temperature \( T_f \) that tracks the National Weather Service heat index to about a degree, and efficiency becomes felt relief per kilowatt,</p>
+      \[ \eta \;=\; \frac{1}{P}\int_A \rho(\vec x)\,\Delta T_f(\vec x)\,\mathrm{d}A. \]
+      <p>On a 48-meter rail platform, one well-mixed box stops being honest, so we replaced it with an advection&ndash;diffusion&ndash;reaction equation for how far the air is cooled below ambient, proved that the box model is exactly its well-mixed limit, and solved it with finite volumes. The best result fell out of that field: the same four coolers deliver almost three times the relief when they sit at the crowd and about 6.5&nbsp;m upwind of it, because the breeze then carries the cold into people instead of away from them. A one-line scaling argument, \( u\sigma^2/K \approx 7.2 \)&nbsp;m, predicts the offset.</p>
+      <figure class="fig fig--wide">
+        <img src="img/cooling-placement.png" width="1342" height="690" loading="lazy" alt="Two heat maps of a station waiting area. Before: four coolers on the back wall, 12 percent of the chill reaches the crowd. After: the same coolers at the crowd and a few meters upwind, 35 percent." />
+        <figcaption>Same four coolers, two positions: 12% of the chill reaches the crowd, then 35%.</figcaption>
+      </figure>
+      <p>From there it scales. One dimensionless number, the Flush number, sets how much cooling a well-mixed space keeps, from a 6&nbsp;m&sup2; shelter to a 1,500&nbsp;m&sup2; stadium concourse, and placement decides how far a real layout lands above or below it. The last model puts safety first, minimizing time spent in the heat-danger zone before it ever trades cost against comfort. For a Miami stadium, it picks five big ceiling fans and one enclosed cooling lounge over open-air spot AC, which turns out to be twelve times less efficient than the fans. And the paper&rsquo;s first recommendation is the least high-tech one: in Phoenix, the shade of the shelter roof alone beat all three of the city&rsquo;s cooling systems, for zero kilowatts.</p>
+      <p><a class="chip sm" href="https://drive.google.com/file/d/1UoDURrT69Ya7FitCeNnvq2DwaVE4a15S/view?usp=sharing" target="_blank" rel="noopener">paper</a> <a class="chip sm" href="modeling.html#cooling">details &rarr;</a> <a class="chip sm" href="lab.html#cooling">try it live</a> <span class="chip sm dim">HiMCM 2026 &middot; result pending</span></p>
+      <p class="subhead">Everything else</p>
       <ul class="entries">
-        <li><strong>HiMCM.</strong> The <a href="https://www.contest.comap.com/highschool/contests/himcm/instructions.html" target="_blank" rel="noopener">High School Mathematical Contest in Modeling</a>, COMAP&rsquo;s international team contest, where up to four people take an open physical problem, design a model for it, and write the whole thing up as a research paper against the clock. Meritorious in 2025, Honorable Mention in 2024. <span class="tag">contest · 2024&ndash;25</span>
+        <li><strong>HiMCM.</strong> The <a href="https://www.contest.comap.com/highschool/contests/himcm/instructions.html" target="_blank" rel="noopener">High School Mathematical Contest in Modeling</a>, COMAP&rsquo;s international team contest, where up to four people take an open physical problem, design a model for it, and write the whole thing up as a research paper against the clock. Meritorious in 2025, Honorable Mention in 2024, and the 2026 result is still pending. <span class="tag">contest · 2024&ndash;26</span>
           <ul class="sub">
             <li><span class="yr">2024, Problem A.</span> A decision-tree expert system that sorts sports into families and scores each on popularity (Olympic YouTube view counts), accessibility, safety, and marketability, then recommends which ones the IOC should add or cut for the 2032 Brisbane Games. We generated the weighted inputs with Monte Carlo in Python and projected the fast-rising sports with logistic-growth curves. <a class="chip sm" href="https://drive.google.com/file/d/1yZSkJLbzX3YiFnF07ruonkP32KPWLvro/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
             <li><span class="yr">2025, Problem B.</span> A Pressure-State-Response model ranking Super Bowl host cities by environmental footprint, which put Tampa on top as the most sustainable. I led the data side: ARIMA for emissions forecasting, AHP-CRITIC for weighting, TOPSIS for the ranking, and MICE with random-forest imputation for the missing indicators, then generalized the method to NBA All-Star Weekend. <a class="chip sm" href="https://drive.google.com/file/d/1XI2BHCVpS4T-9Frp54UZE2bwBmct69Z1/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
+            <li><span class="yr">2026, Problem B.</span> <em>Cooling People, Not the Sky,</em> written up above: a person-based measure of cooling for open-air spaces, built from a bus-shelter box model up to a rail-platform PDE and a safety-first plan for a stadium concourse. <a class="chip sm" href="https://drive.google.com/file/d/1UoDURrT69Ya7FitCeNnvq2DwaVE4a15S/view?usp=sharing" target="_blank" rel="noopener">pdf</a> <a class="chip sm" href="modeling.html#cooling">details &rarr;</a></li>
           </ul>
         </li>
         <li><em>A Mathematical Model of Roller Coaster Thrill.</em> With Tina Xia. Reads a track as a height function \( y=f(x) \), scores each drop by its steepest descent angle times its height, and adds a fixed thrill value per inversion. <span class="tag">modeling</span> <a class="chip sm" href="https://drive.google.com/file/d/1U2DgjWQLa4yTrQhB4-QZa0b013kn7_W4/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
         <li><em>The Economic Effects of Trump&rsquo;s Recent Tariffs.</em> With Tina Xia. A partial-equilibrium model of the 2025 tariffs across steel, autos, and consumer goods, calibrated to Census trade data, landing near a 0.7% GDP loss. <span class="tag">modeling</span> <a class="chip sm" href="https://drive.google.com/file/d/1OY8HHKWldFAg9E9uZfIo84IkB9RSiqvZ/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
         <li><em>Quantifying Sudoku Puzzle Difficulty.</em> A difficulty score from clue count, candidate ambiguity per cell, and the hardest solving technique required, checked against standard easy-to-expert labels. <span class="tag">model</span> <a class="chip sm" href="https://drive.google.com/file/d/10tbAXjIa_DO4714s2f7qNDq1_Y6uTBwi/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
       </ul>
+      <p class="pubs-more"><a href="modeling.html">Modeling in detail &rarr;</a></p>
     </div>
   </div></div></div>
 </section>

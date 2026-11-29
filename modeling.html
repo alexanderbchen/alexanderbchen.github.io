@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.className += ' js';</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Modeling — Alexander B. Chen</title>
+<meta name="description" content="Mathematical modeling by Alexander B. Chen: Cooling People, Not the Sky (HiMCM 2026), a person-based measure of how much cooling reaches people in open-air spaces, plus earlier HiMCM papers and side models." />
+<meta name="theme-color" content="#f6f7f4" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta property="og:title" content="Cooling People, Not the Sky — Alexander B. Chen" />
+<meta property="og:description" content="How much of the cooling at an open-air bus stop, train platform, or stadium actually reaches a person? Our HiMCM 2026 paper." />
+<meta property="og:type" content="article" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* cross-link out to a sibling page */
+  .pubs-more{ margin:1.1rem 0 0; padding-top:.6rem; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+  .pubs-more a{ color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
+  .pubs-more a:hover{ border-bottom-color:var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="nav-name" href="index.html">Alexander B. Chen<span class="sec-sign"> -- '27</span></a>
+    <div class="nav-links">
+      <a href="timeline.html">Timeline</a>
+      <a href="index.html">Home</a>
+      <a href="works.html" class="active">Research</a>
+      <a href="expository.html">Expositories</a>
+      <a href="olympiads.html">Olympiads</a>
+      <a href="interests.html">Interests</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header id="top" class="band hero hero--page">
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="eyebrow"><a href="works.html#modeling" style="color:var(--accent);text-decoration:none;">&larr; Research</a></p>
+      <h1 class="title">Modeling</h1>
+      <p class="standfirst">Details about my modeling papers, newest first</p>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== COOLING (HiMCM 2026) ===================== -->
+<section id="cooling" class="band band--tint">
+  <div class="wrap"><div class="band-inner"><div class="sec-grid">
+    <div class="sec-aside">
+      <div class="sec-num">1.</div>
+      <h2 class="sec-h">Cooling people, not the sky</h2>
+      <span class="sec-mark-rule" aria-hidden="true"></span>
+    </div>
+    <div class="sec-content">
+      <p class="subhead">HiMCM 2026 &middot; Problem B &middot; result pending</p>
+      <p><em>Cooling People, Not the Sky: A physics-based measure of the cooling delivered to people in open-air and semi-open public spaces.</em> Team #19413, HiMCM 2026, Problem B. Submitted November 2026; result pending.</p>
+      <hr>
+      <figure class="fig fig--wide">
+        <img src="img/cooling-cover-wide.jpg" width="1870" height="1287" loading="lazy" alt="Illustration from the paper's cover: a city skyline at sunset, a bus shelter with three people, a glowing plume of cooled air drifting downwind, and the governing equation floating in the sky." />
+        <figcaption>Our cover: a bus shelter at dusk, with the advection&ndash;diffusion equation drifting overhead.</figcaption>
+      </figure>
+      <p>Picture a bus shelter in Phoenix at four in the afternoon in July. It&rsquo;s 41&nbsp;&deg;C, an evaporative cooler is blowing chilled air at three people on a bench, and a light breeze is carrying most of that air down the street before anyone feels it. This year&rsquo;s problem asked how to measure cooling in places like that: bus stops, train platforms, restaurant patios, and stadium concourses, all of them open to the sky.</p>
+
+      <p class="subhead">The wrong ruler</p>
+      <p>The standard yardstick for a cooling system is its coefficient of performance, heat removed per unit of electricity. Outdoors, it gives absurd answers. Our evaporative cooler pulls about 44&nbsp;kW of heat out of the air for 1.2&nbsp;kW of input, a COP near 36, higher than any air conditioner&rsquo;s, while the people under it feel a few degrees. A fan scores a COP of zero, since it adds heat to the air, and it&rsquo;s rated to make those same people feel up to 3&nbsp;&deg;C cooler. COP credits cooling no matter where the cold air ends up, and outdoors it mostly ends up somewhere else.</p>
+      <p>So we measured the thing a cooler is actually for. A reduced human heat balance, built from ASHRAE and ISO&nbsp;7933, turns air temperature, humidity, radiant heat, and air speed into a felt temperature \( T_f \): the temperature of a shaded, breezy reference room that would make you sweat at the same rate. Before we trusted it with anything, we checked it against the National Weather Service heat index (about 1&nbsp;&deg;C of error across 361 conditions), against published thresholds for when fans stop helping, and against evaporative-cooler test data. Efficiency then becomes felt relief per kilowatt:</p>
+      \[ \eta \;=\; \frac{1}{P}\int_A \rho(\vec x)\,\Delta T_f(\vec x)\,\mathrm{d}A \qquad \left[\frac{\text{person}\cdot{}^\circ\mathrm{C}}{\text{kW}}\right]. \]
+
+      <p class="subhead">Model I &middot; the bus shelter</p>
+      <p>The city&rsquo;s spec sheet only gave &ldquo;up to&rdquo; numbers, so we read them as ratings at the standard AS&nbsp;2913 test condition. That pinned down how much of each cooler&rsquo;s chill a calm shelter keeps, 35% and 55%, and as a bonus the two coolers independently implied the same shelter airflow to within 12%, a consistency check the calibration never forced. Then the accounting got brutal.</p>
+      <figure class="fig fig--wide">
+        <img src="img/cooling-energy.png" width="1276" height="510" loading="lazy" alt="Bar chart on a log scale: 1.2 kW of electrical input, 43.7 kW of sensible cooling in the supply air, 8.9 kW retained in the occupied zone, and 0.15 kW absorbed by three occupants." />
+        <figcaption>Where the cooling goes, at a Phoenix bus stop with three people waiting. Of 43.7&nbsp;kW of chilled air, they absorb 0.15&nbsp;kW.</figcaption>
+      </figure>
+      <p>In dry Phoenix, the best of the city&rsquo;s three systems is the smaller evaporative cooler. In humid Houston and Miami, it&rsquo;s the fans, by a factor of two to three. And the shade of the shelter roof alone beats all three of them, 9 to 14&nbsp;&deg;C of relief for zero kilowatts. The one option that outdoes shade is a glazed, air-conditioned shelter, 5.2 times as efficient as the best open option in Phoenix. That&rsquo;s the open-freezer lesson from the start of the paper, again: put a door on it.</p>
+      <figure class="fig fig--wide">
+        <img src="img/cooling-shade.png" width="1342" height="561" loading="lazy" alt="Two bar charts of how much cooler each option feels at a bus stop. Phoenix: shade 9.2, fans 0.0, cooler 2.3, big cooler 4.4, closed AC shelter 14.9 degrees. Miami: shade 13.3, fans 1.0, cooler 1.9, big cooler 2.5, closed AC shelter 6.6 degrees." />
+        <figcaption>How much cooler each option feels at a bus stop in Phoenix and in Miami. The roof does more than any of the city&rsquo;s machines.</figcaption>
+      </figure>
+
+      <p class="subhead">Model II &middot; the rail platform</p>
+      <p>A 48-meter platform isn&rsquo;t one well-mixed box. The wind carries cold air downstream, people bunch up by the stairs, and every train brings a surge. So the box became a field. With \( \theta \) the amount the air is cooled below ambient,</p>
+      \[ \frac{\partial\theta}{\partial t} + \vec u\cdot\nabla\theta \;=\; K\nabla^{2}\theta \;-\; \frac{k_v}{H}\,\theta \;+\; \frac{s(\vec x,t)}{H}, \]
+      <p>with inflow, outflow, wall, and open-edge boundary conditions. We proved that as the mixing \( K \to \infty \) the solution collapses onto exactly the bus-shelter box model, checked that limit numerically to within 0.2%, and showed that the finite-volume solver conserves energy to round-off.</p>
+      <p>That&rsquo;s where the most useful result came from. The same four coolers deliver almost three times the relief when they sit at the crowd and about 6.5&nbsp;m upwind of it, because the breeze then carries the cold into people instead of away from them. A one-line timescale argument predicts the offset: a plume of width \( \sigma \) spreads into the crowd on the timescale \( \sigma^2/K \), and in that time the wind moves it \( u\sigma^2/K \approx 7.2 \)&nbsp;m.</p>
+      <figure class="fig fig--wide">
+        <img src="img/cooling-placement.png" width="1342" height="690" loading="lazy" alt="Two heat maps of a station waiting area. Before: four coolers on the back wall, 12 percent of the chill reaches the crowd. After: the same coolers at the crowd and a few meters upwind, 35 percent." />
+        <figcaption>Same four coolers, two positions. Moving them to the crowd and a few meters upwind takes the chill reaching people from 12% to 35%.</figcaption>
+      </figure>
+      <p>Wind screens on the windward end push that to 59%. An adjoint solve, the same transport run backwards from the crowd, scores every possible cooler position on the platform in a single shot, and it found better spots than our own search had: the windward end, where cold air crosses every crowd before it escapes. You can try the placement game yourself in the <a href="lab.html#cooling">Lab</a>.</p>
+
+      <p class="subhead">Scaling up, and staying safe</p>
+      <p>One dimensionless number, the Flush number \( \mathcal F = Q_w/Q_s \), wind exchange over supply, sets how much cooling a well-mixed space keeps, \( \phi = 1/(1+\mathcal F) \), from a 6&nbsp;m&sup2; shelter to a 1,500&nbsp;m&sup2; stadium concourse. Placement decides how far a real layout lands above or below that line.</p>
+      <figure class="fig fig--wide">
+        <img src="img/cooling-flush.png" width="1349" height="873" loading="lazy" alt="Log-log plot of occupant capture against the Flush number. Every configuration in the paper sits near the curve phi equals one over one plus F; targeted and screened station layouts sit above it, and the back-wall layout sits below." />
+        <figcaption>Every air-side setup in the paper against the well-mixed law. Targeted and screened layouts beat it; the back-wall layout falls below.</figcaption>
+      </figure>
+      <p>For a Phoenix restaurant patio, misting is the most efficient active option, but it goes through about 3 liters of water per diner-hour, and on the record evening of July 19, 2023, nothing open-air keeps diners out of the NWS danger zone. For a Miami stadium concourse, open-air spot air conditioning turns out to be twelve times less efficient than big ceiling fans.</p>
+      <p>Efficiency still isn&rsquo;t the whole story, because the most efficient option can leave people in danger on a hot day. So the last model minimizes danger exposure first and only then trades cost against comfort. Its answer for the stadium is five big fans plus one enclosed cooling lounge: 31% less discomfort on 97&nbsp;kWh a game, against 12% for 681&nbsp;kWh of spot AC, with hot-day danger exposure cut from 390 to 249 person-hours.</p>
+      <p>The paper closes with a memo to the stadium&rsquo;s COO and a blog post for the public, and the first recommendation in both is the least high-tech thing in the whole paper: build shade first. Every number, table, and figure in it comes out of our Python pipeline.</p>
+      <p><a class="chip sm" href="https://drive.google.com/file/d/1UoDURrT69Ya7FitCeNnvq2DwaVE4a15S/view?usp=sharing" target="_blank" rel="noopener">pdf</a> <a class="chip sm" href="lab.html#cooling">try it live</a> <span class="chip sm dim">HiMCM 2026 &middot; result pending</span></p>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ===================== HiMCM 2025 ===================== -->
+<section id="himcm-2025" class="band">
+  <div class="wrap"><div class="band-inner"><div class="sec-grid">
+    <div class="sec-aside">
+      <div class="sec-num">2.</div>
+      <h2 class="sec-h">Super Bowl sustainability</h2>
+      <span class="sec-mark-rule" aria-hidden="true"></span>
+    </div>
+    <div class="sec-content">
+      <p class="subhead">HiMCM 2025 &middot; Problem B &middot; Meritorious</p>
+      <p>HiMCM 2025, Problem B. Meritorious, top 18% of 1,091 teams.</p>
+      <hr>
+      <p>A Pressure-State-Response model ranking Super Bowl host cities by environmental footprint, which put Tampa on top as the most sustainable. I led the data side: ARIMA for emissions forecasting, AHP-CRITIC for weighting, TOPSIS for the ranking, and MICE with random-forest imputation for the missing indicators, then generalized the method to NBA All-Star Weekend.</p>
+      <p><a class="chip sm" href="https://drive.google.com/file/d/1XI2BHCVpS4T-9Frp54UZE2bwBmct69Z1/view?usp=sharing" target="_blank" rel="noopener">pdf</a> <span class="chip sm dim">Meritorious &middot; 2025</span></p>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ===================== HiMCM 2024 ===================== -->
+<section id="himcm-2024" class="band band--tint">
+  <div class="wrap"><div class="band-inner"><div class="sec-grid">
+    <div class="sec-aside">
+      <div class="sec-num">3.</div>
+      <h2 class="sec-h">Olympic sports</h2>
+      <span class="sec-mark-rule" aria-hidden="true"></span>
+    </div>
+    <div class="sec-content">
+      <p class="subhead">HiMCM 2024 &middot; Problem A &middot; Honorable Mention</p>
+      <p>HiMCM 2024, Problem A. Honorable Mention, top 45% of 1,055 teams.</p>
+      <hr>
+      <p>A decision-tree expert system that sorts sports into families and scores each on popularity (Olympic YouTube view counts), accessibility, safety, and marketability, then recommends which ones the IOC should add or cut for the 2032 Brisbane Games. We generated the weighted inputs with Monte Carlo in Python and projected the fast-rising sports with logistic-growth curves.</p>
+      <p><a class="chip sm" href="https://drive.google.com/file/d/1yZSkJLbzX3YiFnF07ruonkP32KPWLvro/view?usp=sharing" target="_blank" rel="noopener">pdf</a> <span class="chip sm dim">Honorable Mention &middot; 2024</span></p>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ===================== OTHER MODELS ===================== -->
+<section id="other-models" class="band">
+  <div class="wrap"><div class="band-inner"><div class="sec-grid">
+    <div class="sec-aside">
+      <div class="sec-num">4.</div>
+      <h2 class="sec-h">Other models</h2>
+      <span class="sec-mark-rule" aria-hidden="true"></span>
+    </div>
+    <div class="sec-content">
+      <p>Smaller models, written up on my own or with a friend, mostly because a question wouldn&rsquo;t leave me alone.</p>
+      <ul class="entries">
+        <li><em>A Mathematical Model of Roller Coaster Thrill.</em> With Tina Xia. Reads a track as a height function \( y=f(x) \), scores each drop by its steepest descent angle times its height, and adds a fixed thrill value per inversion. <span class="tag">modeling</span> <a class="chip sm" href="https://drive.google.com/file/d/1U2DgjWQLa4yTrQhB4-QZa0b013kn7_W4/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
+        <li><em>The Economic Effects of Trump&rsquo;s Recent Tariffs.</em> With Tina Xia. A partial-equilibrium model of the 2025 tariffs across steel, autos, and consumer goods, calibrated to Census trade data, landing near a 0.7% GDP loss. <span class="tag">modeling</span> <a class="chip sm" href="https://drive.google.com/file/d/1OY8HHKWldFAg9E9uZfIo84IkB9RSiqvZ/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
+        <li><em>Quantifying Sudoku Puzzle Difficulty.</em> A difficulty score from clue count, candidate ambiguity per cell, and the hardest solving technique required, checked against standard easy-to-expert labels. <span class="tag">model</span> <a class="chip sm" href="https://drive.google.com/file/d/10tbAXjIa_DO4714s2f7qNDq1_Y6uTBwi/view?usp=sharing" target="_blank" rel="noopener">pdf</a></li>
+      </ul>
+      <p class="pubs-more"><a href="publications.html">Publications &rarr;</a></p>
+    </div>
+  </div></div></div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer-inner">
+      <div class="lft">&copy; 2026 Alex Chen</div>
+      <div class="mid"><a href="https://alexanderbchen.github.io/index.html" target="_blank" rel="noopener">Alexander B. Chen</a> · <a href="mailto:alexbchen999@gmail.com">alexbchen999@gmail.com</a></div>
+      <div class="rgt"><a href="https://github.com/alexanderbchen" target="_blank" rel="noopener">github.com/alexanderbchen</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="app.js"></script>
+</body>
+</html>
