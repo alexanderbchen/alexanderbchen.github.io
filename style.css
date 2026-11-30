@@ -395,3 +395,42 @@
 :where(.sec-content) img, :where(.sec-content) video, :where(.sec-content) iframe{ max-width:100%; height:auto; }
 :where(.sec-content) figure{ max-width:100%; }
 @media (max-width:900px){ .sec-grid, .hero-grid{ grid-template-columns:minmax(0,1fr); } }
+
+/* ============================================================
+   Update 4 (Claude): wide figures for the HiMCM write-ups, and
+   the two-truths-and-a-lie game on the interests page.
+   ============================================================ */
+.fig.fig--wide{ max-width:44rem; }
+
+.tl{ border:1px solid var(--rule); border-left:3px solid var(--redrule); border-radius:4px; background:#fafbf9;
+  padding:1.15rem 1.2rem 1.25rem; margin:1.2rem 0 0; max-width:44rem; }
+.tl [hidden]{ display:none !important; }
+.tl-top{ display:flex; justify-content:space-between; gap:.8rem; flex-wrap:wrap; margin:0 0 .9rem;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; color:var(--muted); }
+.tl-q{ font-style:italic; font-size:1.1rem; line-height:1.45; margin:0 0 .75rem; }
+.tl-opts{ display:grid; gap:.55rem; }
+.tl-opt{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; margin:0; text-align:left;
+  font-family:var(--serif); font-size:1.02rem; line-height:1.5; color:var(--ink);
+  background:var(--paper); border:1px solid var(--rule); border-radius:3px; padding:.7rem .9rem; cursor:pointer;
+  transition:border-color .15s ease, background .15s ease; }
+.tl-opt:hover:not(:disabled){ border-color:var(--accent); background:#fff; }
+.tl-opt:disabled{ cursor:default; color:var(--ink); }
+.tl-tag{ flex:none; font-family:var(--mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; }
+.tl-opt.is-true{ color:var(--ink-soft); }
+.tl-opt.is-true .tl-tag{ color:#256d3a; }
+.tl-opt.is-lie{ border-color:var(--redrule); background:#fbf1ef; }
+.tl-opt.is-lie .tl-tag{ color:var(--redrule); }
+.tl-opt.is-pick{ box-shadow:inset 0 0 0 1px var(--accent); border-color:var(--accent); }
+.tl-opt.is-lie.is-pick{ box-shadow:inset 0 0 0 1px var(--redrule); border-color:var(--redrule); }
+.tl-why{ font-size:1rem; line-height:1.55; margin:.95rem 0 0; }
+.tl-why:empty{ display:none; }
+.tl-actions{ margin-top:.9rem; }
+.tl-actions:has(> [hidden]){ margin-top:0; }
+.tl-end p{ font-size:1.08rem; line-height:1.55; margin:0 0 .9rem; }
+.tl-static{ font-size:.95rem; color:var(--ink-soft); margin:.6rem 0 1.3rem; }
+html.js .tl-static{ display:none; }
+html:not(.js) .tl-top, html:not(.js) .tl-why, html:not(.js) .tl-actions, html:not(.js) .tl-end{ display:none; }
+@media (max-width:640px){
+  .tl{ padding:.95rem .85rem 1.05rem; }
+  .tl-opt{ font-size:.98rem; padding:.62rem .75rem; }
+}

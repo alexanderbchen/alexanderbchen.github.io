@@ -1,0 +1,544 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{txfonts}
+\usepackage{geometry}
+\geometry{left=0.45in,right=0.45in,bottom=0.45in,top=0.4in}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[document]{ragged2e}
+\usepackage{needspace}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\definecolor{ink}{HTML}{1A1B18}
+\definecolor{accent}{HTML}{2E3A8C}
+\definecolor{muted}{HTML}{6E7063}
+\definecolor{gold}{HTML}{B8860B}
+\definecolor{copper}{HTML}{B87333}
+
+\hypersetup{
+  colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdftitle={Alexander B. Chen -- Resume}, pdfauthor={Alexander B. Chen}
+}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\pagenumbering{gobble}
+
+\titleformat{\section}
+  {\normalfont\Large\sc\color{gold}}{}{0pt}{}
+  [\vspace{-12pt}{\color{gold}\rule{\linewidth}{0.9pt}}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+\titleformat{\subsection}
+  {\normalfont\large\it\color{copper}}{}{0pt}{}
+  [\vspace{-0.5em}]
+  %[\vspace{-8pt}{\color{copper}\rule{\linewidth}{0.9pt}}]
+%\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+\newcommand{\dt}[1]{{\normalfont\small\color{muted}#1}}
+\newenvironment{items}
+  {\begin{itemize}[leftmargin=1.15em,itemsep=1.5pt,topsep=2pt,parsep=0pt,label={\color{accent}\small\textbullet}]}
+  {\end{itemize}}
+  
+% Define a custom environment for indented left-aligned text
+\newenvironment{indt}[1][2em]{%
+ \vspace{-1cm}
+  \begin{list}{}{%
+    \setlength{\leftmargin}{#1}% Set the indent size
+    \setlength{\parsep}{0pt}%
+    \setlength{\parskip}{\baselineskip}%
+  }%
+  \item\relax
+}{%
+  \end{list}%
+    \vspace{-0.75cm}
+}
+
+% title line, optional right-aligned date/context
+\newcommand{\entry}[2]{\textbf{#1}\hfill\dt{#2}\par}
+% description paragraph that sits under a title
+\newcommand{\desc}[1]{\vspace{1.5pt}{\small #1}\par\vspace{7pt}}
+% row with a right-aligned result/score
+\newcommand{\rowr}[2]{#1\hfill{\normalfont\small\color{muted}#2}\par}
+\newcommand{\gold}[1]{\textcolor{gold}{#1}}
+
+\begin{document}
+
+\begin{minipage}{0.6\textwidth}
+  {\fontsize{16}{18}\selectfont\bfseries \href{https://alexanderbchen.github.io/index.html}{Alexander B. Chen}}\\[3pt]
+  {\color{muted}\small Shady Side Academy \ $\cdot$ \ Pittsburgh, PA \ $\cdot$ \ Class of 2027}\\[-1pt]
+  {\small \href{mailto:27chena@shadysideacademy.org}{27chena@shadysideacademy.org} \ \textcolor{muted}{$\cdot$} \ \href{https://alexanderbchen.github.io/index.html}{Personal Website}}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+	\begin{flushright}\includegraphics[width=0.3\linewidth]{ssa.png}\end{flushright}
+\end{minipage}
+
+
+\vspace{-0.3cm}
+
+% ===================== EDUCATION =====================
+\section*{Education}
+
+\vspace{-0.1cm}
+
+\entry{Shady Side Academy Senior School \href{https://www.shadysideacademy.org/}{(SSA)} \textmd{\small -- GPA: {\bf 4.13/4.00 UW}, unranked}}
+
+\vspace{-1.25em}
+
+\hfill \dt{2023-present}
+
+\desc{
+	{{\color{accent}\small\textbullet} \, SAT: {\bf 1560}, \  (770 ERBW, 790 Math)}}
+
+\vspace{0.075cm}
+
+\entry{Accelerated High School \href{https://www.chs.pitt.edu/accelerated-high-school}{(AHS)} at the \href{https://www.chs.pitt.edu/accelerated-high-school}{\bf University of Pittsburgh} \textmd{\small -- GPA: {\bf 4.00 UW}}}
+
+\vspace{-0.1cm}
+\desc{
+\begin{items}
+  \item Introduction to Matrices \& Linear Algebra (MA 0280) --- A+ \hfill \dt{Summer 2024}
+  \item Analytic Geometry \& Calculus 3 (MA 0240) --- A+ \hfill \dt{Spring 2025}
+  \item Differential Equations (MA 0290) --- A+ \hfill \dt{Spring 2026}
+  \item Partial Differential Equations 1 (MA 1470) --- upper-level course, \ in progress \hfill \dt{Fall 2026}
+\end{items}
+}
+
+%\vspace{-0.1cm}
+%
+%\dt{* Upper-level coursework}}
+
+\vspace{-0.05cm}
+
+\entry{Community College of Allegheny County --- Boyce Campus \href{https://www.ccac.edu/}{(CCAC)} \textmd{\small -- GPA: {\bf 4.00 UW}}}
+
+\vspace{-0.1cm}
+\desc{
+\begin{items}
+	\item Introduction to Biological Science (BIO 110) --- A \hfill \dt{Summer 2024}
+\end{items}}
+
+
+% ===================== AWARDS HONORS =====================
+\vspace{-0.35cm}
+
+\section*{Awards \& Honors}
+
+% ===================== AWARDS HONORS: MATHEMATICS =====================
+\vspace{-0.1cm}
+\subsection*{Mathematics}
+
+\vspace{0.05cm}
+\entry{\href{https://maa.org/news/maa-introduces-official-competition-sites-for-the-2026-usamo-and-usajmo/}{USAMO} \textmd{{\small -- scored a 5, top 50\% is 6;} {\bf first-ever qualifier} {\small from Shady Side Academy \href{https://www.shadysideacademy.org/}{(SSA)}}}}{National \, $\cdot$ \, 2026} %{\bf First-ever \href{https://maa.org/news/maa-introduces-official-competition-sites-for-the-2026-usamo-and-usajmo/}{USAMO} qualifier from Shady Side Academy}}
+
+%{ \hspace{1.67cm} \small first-ever \href{https://maa.org/news/maa-introduces-official-competition-sites-for-the-2026-usamo-and-usajmo/}{USAMO} qualifier from Shady Side Academy \href{https://www.shadysideacademy.org/}{(SSA)}}
+
+\medskip
+
+\begin{indt}[3em]
+	\entry{\href{https://maa.org/maa-invitational-competitions/}{AIME} \textmd{ {\small -- 3-time qualifier;} {\bf top score 12}; {\bf highest-ever recorded score} {\small from \href{https://www.shadysideacademy.org/}{SSA}}}} {National \, $\cdot$ \, 2024/25/26}
+	%\desc{} %for the prestigious annual \href{https://maa.org/maa-invitational-competitions/}{AIME}, scoring 5, 8, 12 out of 15 in 2024, 25, 26. Placed in the top 5\% of 6000 participants in 2026, earning a qualification to the \href{https://maa.org/news/maa-introduces-official-competition-sites-for-the-2026-usamo-and-usajmo/}{2026 USAMO} \\ Highest-ever recorded score (12) on the \href{https://maa.org/maa-invitational-competitions/}{AIME} from Shady Side Academy}
+	
+%	\hspace{1.33cm} {\small highest-ever recorded score on the \href{https://maa.org/maa-invitational-competitions/}{AIME} from SSA}
+	
+	\medskip
+	\vspace{-0.1cm}
+	
+	\entry{\href{https://maa.org/student-programs/amc/}{\small AMC 10/12} \textmd{\small -- 1st Place in SSA for \href{https://maa.org/student-programs/amc/}{AMC 12} in 2025-26; \href{https://maa.org/student-programs/amc/}{AMC 10} in 2023-24/2024-25}}{National \, $\cdot$ \, 2023/24/25}
+\end{indt}
+
+\medskip
+
+\begin{table}[h] \footnotesize
+	\centering
+	\begin{tabular}{p{1cm}p{2.5cm} p{3.5cm} p{3.5cm} p{4cm}}
+		 & &  2025-26 (Grade 11) &  2024-25 (Grade 10) & 2023-24 (Grade 9) \\[0.25em]
+		%{\bf \href{https://maa.org/news/maa-introduces-official-competition-sites-for-the-2026-usamo-and-usajmo/}{USAMO$^{\dagger}$}} & {\bf 5} (top 50\% is 6) & --- & --- \\[0.5em]
+		& {\bf \href{https://maa.org/maa-invitational-competitions/}{AIME}}   & {\bf 12} (top 5\% is 13)   & 8 & 5 \\[0.25em]
+		& \textbf{\href{https://maa.org/student-programs/amc/}{AMC 10/12}} & 117 (12A) &  112.5 (10A, top 5\%) & {\bf 115.5} (10A, top 5\%) \\
+		& & {\bf 127.5} (12B, top 5\%) & 94.5 (12B) & 111 (10B)\\
+	\end{tabular}
+\end{table}
+
+\vspace{-0.25cm}
+
+\entry{\small MathLeague High School (Inter)National Championship}{}
+\vspace{-0.05cm}
+\desc{1st Place in the \href{https://mathleague.org/results/highschool/indivresults.php?event=13927}{National Championship} (Grade 11); 2nd in the \href{https://mathleague.org/results/highschool/indivresults.php?event=12913}{International Championship} (Grade 10) \hfill \textcolor{muted}{\small (Inter)national \, $\cdot$ \, 2025/26}}
+
+\vspace{-0.05cm}
+\begin{indt}[3em]
+	\entry{\textmd{\small MathLeague High School {\bf State} Championship}}{}
+	\vspace{-0.05cm}
+	\desc{1st Place in the \href{https://mathleague.org/results/highschool/indivresults.php?event=13649}{2026 State Championship} (Grade 11) and the \href{https://mathleague.org/results/highschool/indivresults.php?event=12713}{2025 State Championship} (Grade 10) \hfill \textcolor{muted}{\small State \, $\cdot$ \, 2025/26}}
+\end{indt}
+
+\bigskip
+\vspace{-0.05cm}
+
+\entry{\small United States of America Mathematics Talent Search \href{https://www.usamts.org/}{(USAMTS)}}{}
+\vspace{-0.1cm}
+\desc{A proof-based math competition consisting of three rounds, where students solve challenging problems and puzzles.}
+
+\vspace{-0.2cm}
+\href{https://www.usamts.org/leaderboard/?year=37}{Gold Prize (top 5\%)} among 900+ participants \hfill \textcolor{muted}{National \, $\cdot$ \, 2026}
+
+%Roughly top 5\% of all participants receive Gold prizes, the next 7.5\% Silver, the following 12.5\% Bronze, and finally the next 20\% receive Honorable Mentions.}
+
+\smallskip
+\vspace{0.15cm}
+
+\entry{\small High School Mathematical Contest in Modeling \href{https://www.contest.comap.com/highschool/contests/himcm/instructions.html}{(HiMCM)}}{}
+\vspace{-0.075cm}
+\desc{An international team contest that addresses a physical problem by designing a mathematical model and writing a research-style paper.}
+
+\vspace{-0.2cm}
+\desc{
+Result pending: our project \textbf{\href{https://drive.google.com/file/d/1UoDURrT69Ya7FitCeNnvq2DwaVE4a15S/view?usp=sharing}{2026 (Problem B)}}, \emph{Cooling People, Not the Sky} \hfill \textcolor{muted}{International \, $\cdot$ \, 2026}\\[1.6pt]
+Meritorious (M) prize -- top 18\% among 1091 teams: our project \textbf{\href{https://drive.google.com/file/d/1XI2BHCVpS4T-9Frp54UZE2bwBmct69Z1/view?usp=sharing}{2025 (Problem B)}} \hfill \textcolor{muted}{International \, $\cdot$ \, 2025}\\
+Honorable Mention (HM) prize -- top 45\% among 1055 teams: our project \textbf{\href{https://drive.google.com/file/d/1yZSkJLbzX3YiFnF07ruonkP32KPWLvro/view?usp=sharing}{2024 (Problem A)}} \hfill \textcolor{muted}{International \, $\cdot$ \, 2024}}
+
+\smallskip
+\vspace{-0.05cm}
+
+\entry{\small University of Pittsburgh High School Integration Bee \href{https://www.mathematics.pitt.edu/events/pitt-high-school-integration-bee}{(HSIB)} \textmd{\small -- \href{https://www.mathematics.pitt.edu/news/pitt-math-high-school-integration-bee-2026}{1st Place} (2026); 2nd Place (2025)}}{Regional \, $\cdot$ \, 2025/26}
+
+%\desc{\href{https://www.mathematics.pitt.edu/news/pitt-math-high-school-integration-bee-2026}{Champion, 1st Place} (2026); 2nd Place (2025) \hfill \textcolor{muted}{\small Regional \, $\cdot$ \, 2025/26}}
+
+
+
+%\entry{American Mathematics Competition (AMC) 10/12}{2023-present}
+%\begin{items}
+%	\item \textbf{\href{https://maa.org/student-programs/amc/}{AMC 12.}} \quad\quad 127.5 (2025 12B, top 5\%) \qquad \hspace{-0.22cm} 117 (2025 12A) \qquad\qquad\quad \hspace{0.35cm}  94.5 (2024 12B)
+%	\item \textbf{\href{https://maa.org/student-programs/amc/}{AMC 10.}} \quad\quad 112.5 (2024 10A) \qquad\qquad\quad 115.5 (2023 10A, top 5\%) \qquad 111 (2023 10B)
+%\end{items}
+
+% ===================== AWARDS HONORS: BUSINESS =====================
+\vspace{-0.15cm}
+\subsection*{Business}
+
+\entry{Distributive Education Clubs of America \href{https://www.deca.org/}{(DECA)}}{}
+
+\vspace{-0.1cm}
+\desc{\href{https://www.deca.org/}{DECA} prepares high schoolers for careers in business, marketing, finance, and entrepreneurship. My event was Innovation Plan (EIP):} 
+\vspace{-0.35cm}
+\desc{a team invents a new product or service, works it into a full business plan, and presents it to. \textbf{\href{https://drive.google.com/file/d/1HmpxrXitr-0cNpSLlF3SSC1-5s90fysr/view?usp=sharing}{(2025 -- VITALIS)}}; \textbf{\href{https://drive.google.com/file/d/1VHQuPpSuxhH_pgQz7ZlE2JOvex3af_O_/view?usp=sharing}{(2024 -- CookGPT)}}}
+%\vspace{-0.05cm}
+\begin{indt}[3em]
+	\entry{International Career Development Conference \href{https://www.deca.org/conferences/icdc}{(ICDC)} \textmd{\small -- 2-time qualifier}}{}
+	
+	\vspace{-1.35em}
+	
+	\desc{\hfill \textcolor{muted}{International \, $\cdot$ \, 2024/25}}
+	
+	\vspace{-0.25cm}
+	
+	\entry{State Career Development Conference \href{https://www.deca.org/compete}{(SCDC)} \textmd{\small -- state champion (2025); 3rd place (2024)}}{}
+	
+	\vspace{-1.35em}
+	
+	\desc{\hfill \textcolor{muted}{State \, $\cdot$ \, 2024/25}}
+\end{indt}
+
+% ===================== AWARDS HONORS: MUSIC =====================
+\subsection{Music}
+
+\entry{Pittsburgh International Piano Competition \href{https://www.mypipc.org/}{(PIPC)} \textmd{\small -- 2nd place; invited to perform at \href{https://www.mypipc.org/}{Winner's Concert}}}{}
+
+\vspace{-1.45em}
+\desc{ \hfill \textcolor{muted}{International \, $\cdot$ \, 2024}}
+
+\vspace{-0.15cm}
+
+\entry{\small Steinway Society of Western Pennsylvania \href{https://www.sswpa.org/}{(SSWPA)} \textmd{\small -- 3-time winner; invited to perform at \href{https://www.sswpa.org/young-artists/heinz-hall}{\bf Heinz Hall}}}{Regional \, $\cdot$ \, 2024/25/26}
+
+\medskip
+\vspace{-0.15cm}
+
+\entry{\small Westmoreland Symphony Orchestra \href{https://westmorelandsymphony.org/young-artist-solo-ensemble-festival/}{(WSO)} {\small Young Artist Solo \& Ensemble Festival} \textmd{\small -- Gold Prize, score 98\%}}{Regional \, $\cdot$ \, 2026}
+
+
+
+\newpage
+
+% ===================== AWARDS HONORS: SWIMMING =====================
+\vspace{-0.15cm}
+
+\subsection{Swimming}
+
+\entry{Pennsylvania Interscholastic Athletic Association \href{https://www.piaa.org/}{(PIAA)} State Championships}{}
+\vspace{-0.05cm}
+\desc{2-time qualifier for the annual \href{https://www.piaa.org/}{PIAA State Championship} swim meet at Bucknell University. \hfill \textcolor{muted}{State \, $\cdot$ \, 2025/26} \\ [-0.05em]
+Placed 6th in the 4$\times$100 Freestyle Relay (2025). Qualified for B-final in the 4$\times$50 Freestyle Relay (2026). }
+%(short course yards, SCY)}
+
+\vspace{-0.1cm}
+
+\entry{\small Western Pennsylvania Interscholastic Athletic League \href{https://wpial.org/}{(PIAA District VII)} 2-Time Section Champions}{}
+\vspace{-0.05cm}
+\desc{SSA's first-ever back-to-back undefeated seasons for Boys Varsity Swimming \& Diving \hfill \textcolor{muted}{Regional \, $\cdot$ \, 2024-25/2025-26}}
+
+\vspace{-0.1cm}
+
+\entry{\small Western Pennsylvania Interscholastic Athletic League \href{https://wpial.org/}{(WPIAL)}}{}
+\vspace{-0.05cm}
+\desc{3-time qualifier for annual \href{https://wpial.org/}{WPIAL Championship} swim meet at the University of Pittsburgh.\\ 
+% (short course yards, SCY)
+3rd in the 4$\times$50 Freestyle Relay, 4th in the 4$\times$50 Medley Relay, 10th in the 200 Freestyle and 100 Backstroke, \hfill \dt{Regional \, $\cdot$ \, 2026}\\
+15th in the 200 Individual Medley (2025); 12th in the 100 Backstroke (2025); 13th in the 100 Backstroke (2024) \hfill \dt{Regional \, $\cdot$ \, 2024/25}}
+
+
+\vspace{-0.1cm}
+
+\entry{\small Eastern Zone Long Course Meters Age Group Championships \href{https://www.easternzoneswimming.org/page/meets}{(EZ LC AGC)}}{}
+\vspace{-0.05cm}
+\desc{Competed for the Allegheny Mountain Swimming (AMS) All-Star Swim Team with all states in the Eastern Zone. \hfill \textcolor{muted}{\small Zonal \, $\cdot$ \, 2024}%\href{https://www.swimcloud.com/results/286296/swimmer/759192/}{
+}
+
+
+% ===================== AWARDS HONORS: Foreign Language =====================
+\vspace{-0.35cm}
+
+\subsection*{Foreign Language}
+
+\smallskip
+\vspace{-0.05cm}
+
+\entry{\small National Latin Exam \href{https://www.nle.org/}{(NLE)} \textmd{\small -- Maxima Cum Laude (Latin II, 2024); Cum Laude (Latin III, 2025)}}{National \, $\cdot$ \, 2024/25}
+
+\smallskip
+%\vspace{-0.05cm}
+
+\entry{\small Pittsburgh Chinese School \href{https://www.pittsburgh-chinese-school.org/}{(PCS)} \textmd{\small -- Outstanding Graduate; Chinese Cultural Scholarship}}{Regional \, $\cdot$ \, 2023-24}
+\vspace{-0.025cm}
+\desc{Graduated with honors after 9 years of weekend coursework in Mandarin language and Chinese culture. Outstanding Graduate is \\[-0.15em]
+awarded to two students per graduating class. Selected to give a speech at the graduation ceremony.}
+
+%A weekend school for Mandarin language and Chinese culture, taught over years of coursework through to graduation. In 2024, I completed the PCS curriculum and all the requirements, officially graduating with honors. Its Outstanding Graduate honor goes to only two students in each graduating class; I was invited to give a speech during the graduating ceremony.}
+
+
+% ===================== ACTIVITIES =====================
+\vspace{-0.25cm}
+
+\section*{Activities}
+
+% ===================== ACTIVITIES:  Research & Projects =====================
+
+\vspace{-0.1cm}
+
+\subsection*{Research \& Projects}
+
+\smallskip
+
+\vspace{0.05cm}
+
+\entry{Research in Mathematics \href{https://sites.google.com/tamu.edu/suprema/home?authuser=0}{\large(PReMa)} at \href{https://sites.google.com/tamu.edu/suprema/home?authuser=0}{Texas A\&M University}}{2025-present}
+\desc{Quantified exponential decay rates for the 1D Anderson model via Monte Carlo simulations with Dr. W. Liu and Dr. X. Wang.
+
+\vspace{-0.05cm}
+\begin{items}
+	\item {\bf\normalsize Publication.} \emph{Finite-volume eigenfunction correlators for the one-dimensional Anderson model: a numerical study},  \hfill \dt{2026} \\
+	\hspace{2.00cm} {\bf published} in {\bf \href{https://www.degruyterbrill.com/journal/key/anona/html?srsltid=AfmBOopzHpfb6n3aHSkhjnyeeLjKJIKLTMmThJiDBs0mJUAElGytFVeV}{Advances in Nonlinear Analysis} (SCI-Journal)}, vol.~15, \ \href{https://doi.org/10.1515/anona-2025-0198}{doi:10.1515/anona-2025-0198}
+	\vspace{0.05cm}
+	\item {\bf Talks:} \href{https://maa.org/event/mathfest/}{MAA MathFest} (Boston, 2026), \ \ \, \href{https://sites.google.com/tamu.edu/suprema/conference?authuser=0}{Texas High School Mathematics Research Conference at TAMU} (2026), \\ \hspace{1.03cm}\href{https://rossprogram.org/}{Ross Math Program} (2026).
+\end{items}}
+
+	\smallskip
+	\vspace{-0.175cm}
+	
+%\desc{A year of mentored research on Anderson localization and discrete random Schr\"odinger operators with Prof.\ Wencai Liu and Dr. Xueyin Wang. First took an intensive college-level semester-long proof-based Linear Algebra course. The project proves exponential decay of the eigenfunction correlator for the one-dimensional Anderson model with a Hoeffding-type error bound, and uses Monte Carlo methods to estimate the localization length across Bernoulli, discrete-uniform, and continuous-uniform disorder. The resulting paper, \textit{Measuring Localization in the One-Dimensional Anderson Model}, is published at \textit{Advances in Nonlinear Analysis}. Conferences attended:
+%\begin{items}
+%	\item Paper accepted to {\it \href{https://www.degruyterbrill.com/journal/key/anona/html?srsltid=AfmBOopzHpfb6n3aHSkhjnyeeLjKJIKLTMmThJiDBs0mJUAElGytFVeV}{Advances in Nonlinear Analysis}} \hfill \dt{2026}
+%	\item Accepted and invited to present at \href{https://maa.org/event/mathfest/}{MAA MathFest} in Boston \hfill \textcolor{muted}{2026}
+%	\item Talks presented at the \href{https://sites.google.com/tamu.edu/suprema/home?authuser=0}{PReMa} research seminar and the \href{https://rossprogram.org/}{Ross Math Program}\hfill \textcolor{muted}{2026}
+%\end{items}}
+
+%\vspace{-0.2cm}
+
+%\vspace{-0.05cm}
+
+
+
+\entry{\small Projects \& Writings}{}
+
+\vspace{-0.125cm}
+
+\desc{
+\begin{items}
+	\item {\href{https://a-b-chen.github.io/Kennywood-data/}{``Roller-coaster dynamics: a day in Kennywood''}}; and {\href{https://drive.google.com/file/d/1Ca4lFZHIkeL6VFVME-FI2VKadyo1xivA/view?usp=sharing}{``a sharp piecewise generalization of Nesbitt's inequality''}} \hfill \dt{2026}
+	
+	\smallskip
+	\vspace{-0.1cm}
+	
+	\item {\href{https://drive.google.com/file/d/1KmJM8j99b70oHvgbCFQCNPyyR4YZTsI0/view?usp=sharing}{Biomimetic solar panel}}; \ and \ {\href{https://docs.google.com/document/d/1S-1x8QNlAWStZuDROdJ3orwXG1-GeBewab5HMKH21T4/edit?usp=sharing}{``The Political Faucet''}} - a US history paper \hfill \dt{2025-26}
+	
+%	\item \textbf{\href{https://www.youtube.com/@orz67}{orz67}} (YouTube), Animated proofs in \href{https://www.manim.community/}{Manim}. \hfill \dt{2025-26}
+	
+	\smallskip
+	\vspace{-0.1cm}
+	
+	\item {\href{https://docs.google.com/presentation/d/1MAEEe8kfd7dzwFSqsQDTlqcebLrmcQQQdQ4Im_FJXsI/edit?usp=sharing}{An RC Car}} that I 3D-printed along with Tony Chen through Fusion 360. A video demonstration \href{https://drive.google.com/file/d/1QFQXMuDk9HDybgWvN6PcD5fWI3GQrarg/view?usp=sharing}{here} \hfill \dt{2024}
+\end{items}}
+
+
+
+	\smallskip
+	\vspace{-0.2cm}
+
+\entry{\small Expository Notes \textmd{\small -- Expository writing on topics I've found challenging and deeply interesting. All freely available.}}{}
+\desc{
+\vspace{-0.1cm}
+\begin{items}
+	\item {\href{https://drive.google.com/drive/folders/1TzajzytMm9_KOFgID2fVpZQm4fgK2Vyj?usp=sharing}{Abstract Algebra \& Number Theory}}, a year-long course I designed and am teaching at Math Team meetings, \hfill \dt{2026-present}
+	
+	\smallskip
+	\vspace{-0.05cm}
+	
+	\item {\href{https://drive.google.com/drive/folders/1r_W_rcSNr5aO2rfgV_lvlJTAHKZkOKyN?usp=sharing}{ARC}} (AIME Roadmap \& Curricula), a competition mathematics textbook series co-written with Ryan Gong. \hfill \dt{2025-present}
+	
+	%\\ I wrote the \href{https://drive.google.com/file/d/14A-oxgwPII438xd9MjiBf7Wo_FjZIBlZ/view?usp=sharing}{combinatorics volume}; number theory, geometry, and algebra volumes are in progress.
+	
+	\smallskip
+	\vspace{-0.05cm}
+	
+	\item {Compiled lecture notes.} \href{https://drive.google.com/drive/folders/1mnvM3ybdQNb9YjbQifzMkVz-eU6ssunP?usp=sharing}{Partial differential equations}, \href{https://drive.google.com/drive/folders/1tErktvqccqgccbKjz-OM4w-WpLTGF2ul?usp=sharing}{set theory}, and \href{https://drive.google.com/drive/folders/1I8aH29_7IVlmoSVN3RyZNq_jhfpK6yOo?usp=sharing}{fractal geometry \& chaos}.  \hfill \dt{2025-present}
+	
+	\smallskip
+	\vspace{-0.05cm}
+	
+	\item {\href{https://drive.google.com/file/d/14erpD4iBdTqWrkAp4FkGKjTiEO3C7mgQ/view?usp=sharing}{Multivariable Calculus}}, 360 pages, written in sophomore year, suggested by my advisor since I disliked the textbook. \hfill \dt{2024-25}
+%	\\ \href{https://drive.google.com/drive/folders/1mnvM3ybdQNb9YjbQifzMkVz-eU6ssunP?usp=sharing}{Partial differential equations}, \href{https://drive.google.com/drive/folders/1tErktvqccqgccbKjz-OM4w-WpLTGF2ul?usp=sharing}{set theory}, and \href{https://drive.google.com/drive/folders/1I8aH29_7IVlmoSVN3RyZNq_jhfpK6yOo?usp=sharing}{fractal geometry \& chaos}.
+\end{items}}
+
+
+% ===================== ACTIVITIES:  Music =====================
+\vspace{-0.5cm}
+
+\subsection*{Music}
+\entry{Carnegie Mellon Music Preparatory School \href{https://www.cmu.edu/cfa/music/preparatory-summer-programs/preparatory-school/prep-school-programs.html}{\normalsize (CMU Prep)}, \ \ Shady Side Academy \href{https://shadysideacademy.org/arts/music}{String Orchestra}}{}
+\desc{Piano since {\bf age 5}; CMU Prep piano division since 2014; SSA String Orchestra pianist since 2023.
+
+\vspace{-0.025cm}
+\begin{items}
+	\item \textbf{\href{https://www.cmu.edu/cfa/music/preparatory-summer-programs/preparatory-school/prep-school-programs.html}{CMU Preparatory School.}} Saturday music theory, music history and weekly lessons on the CMU campus under\hfill \dt{2014-present}\\ \href{https://www.cmu.edu/cfa/music/preparatory-summer-programs/preparatory-school/bios/gelman-tanya.html}{Tatyana Gelman}, performed in a public recital at Kresge Theatre at the end of each semester. 
+	
+	\vspace{.075cm}
+	
+	\item \textbf{\href{https://shadysideacademy.org/arts/music}{String Orchestra.}} Sole pianist in the ensemble since Grade 9, which admits one student per year, under director \hfill \dt{2023-present}\\ Mr.\ Jeff Gross. Four concerts annually, monthly graded assignments, and honors-level credit each year past the first. 
+\end{items}}
+
+% ===================== ACTIVITIES:  Swimming =====================
+\vspace{-0.5cm}
+
+\subsection*{Swimming}
+\entry{Club Swimming: \ \small Jewish Community Center Sailfish \href{https://www.gomotionapp.com/team/amjccs/page/home}{(JCCS)}, \ \ \ Pittsburgh Elite Aquatics \href{https://www.teampittsburghswimming.com/}{(PEAQ)}}{}
+
+\desc{Joined the \href{https://www.gomotionapp.com/team/amjccs/page/home}{JCCS} at {\bf age 7}, and switched to \href{https://www.teampittsburghswimming.com/}{PEAQ} swim team at 15.
+
+\vspace{-0.1cm}
+\begin{items}
+	\item \textbf{\href{https://www.gomotionapp.com/team/amjccs/page/home}{JCCS.}} Achieved national AAA time, 2-time qualifier for the annual Eastern Zone LC Age Group Championships \hfill \dt{2016-25}
+	
+	\item \textbf{\href{https://www.teampittsburghswimming.com/}{PEAQ.}} Recently switched to the PEAQ team \hfill \dt{2025-present}
+\end{items}}
+
+\vspace{-0.25cm}
+
+\entry{Varsity Swimming: Shady Side Academy \href{https://www.shadysideacademy.org/teams/winter-sports/swimming/senior/varsity-boys-swimming}{(SSA)} \textmd{\small -- 3-time recipient of Varsity Letter}}{2023-present}
+
+
+\newpage
+
+% ===================== ACTIVITIES:  Summer Programs =====================
+\vspace{-0.1cm}
+
+\subsection*{Summer Programs}
+
+%\vspace{-0.05cm}
+
+\desc{Admitted to the Stanford University Mathematics Camp \href{https://sumac.spcs.stanford.edu/}{(SUMaC online)}, Program in Mathematics for Young Scientists \href{https://promys.org/}{(PROMYS)}, \\[-0.1em]
+and the Ross  Mathematics Program \href{https://rossprogram.org/}{(Ross)}. I ended up participating in the Ross Math Program.}
+
+
+\vspace{-0.1cm}
+
+\entry{Ross Mathematics Program -- Ohio \href{https://rossprogram.org/}{\large (Ross Ohio)}}{Summer 2026}
+\desc{Six weeks of intensive number theory in the \href{https://rossprogram.org/}{Ross/Ohio Camp}, rebuilding the subject from first principles: from ring and order axioms
+through unique factorization and quadratic reciprocity into group and field theory, and finally Galois theory. I completed 14 problem sets
+while attending daily number theory lectures and took two advanced elective courses, in point-set topology and elliptic curves. 
+Participated in frequent group discussions, completing the Celebration Pset together with my team.}
+
+%\desc{Attended a highly prestigious and selective number theory camp for six weeks (specifically, the Ross/Ohio Camp at Otterbein University). Reconstructed number theory from first principles, working from Ring and Order axioms to define $\mathbb{Z}, \mathbb{Q}, \mathbb{R},$ and $\mathbb{C}$. Worked up to Unique Factorization Theorem, leading into Quadratic Reciprocity, and finally Group Theory and Field Theory (including Galois Theory). Proved the multiplicative group modulo a prime is cyclic, and went past the core number theory problem-sets into two advanced lecture courses, Point-Set Madness (point-set topology) and Elliptic Curves. Completed a total of 14 problem sets.}
+
+
+% ===================== Leadership & Volunteering =====================
+\vspace{-0.15cm}
+
+\section*{Leadership \& Volunteering}
+
+\entry{Founder of Shady Side Academy (SSA) Math Team \& Math Club President}{2024-present}
+
+\desc{Founded SSA's first competition math team and program in 2025, securing $\mathbf{\$6,\!000}$ in School Board funding for 2025-26 to train students for \href{https://maa.org/student-programs/amc/}{AMC}, \href{https://maa.org/maa-invitational-competitions/}{AIME}, \href{https://mathleague.org/}{MathLeague}, and captaining the school's first \href{https://arml3.com/}{ARML} team. As the math club president since 2024, I set the curriculum, run twice-a-week meetings, problem sessions, olympiad workshops, and teach the club's first \href{https://drive.google.com/drive/folders/1TzajzytMm9_KOFgID2fVpZQm4fgK2Vyj?usp=sharing}{abstract algebra} course. Membership grew from under~30 to \textbf{85+}, with regular competitors rising from~5 to~\textbf{25}, making it one of the school's three largest clubs.}
+
+%Founded the school's competition math program and competitive math team in 2025 and led the math club as president for the past three years, running weekly problem sessions, twice-a-week meetings, organizing olympiad/competition preparatory meetings, and setting the year's curriculum by introducing a first-ever abstract algebra course taught by myself during team meetings. I successfully gathered \$6,000 in funds from the School Board in the 2025-2026 school year, also helping out to recruit and train students for the \href{https://maa.org/student-programs/amc/}{AMC}, \href{https://maa.org/maa-invitational-competitions/}{AIME}, \href{https://mathleague.org/}{MathLeague}, and captaining the first-ever \href{https://arml3.com/}{ARML} team, organizing tryouts as well as other team contests. Over the past three years, the team grew from a little under 30 people (with 5 active participants) to over 85 people (with 15-20 active participants attending competitions, meetings, and lectures), becoming one of Shady Side Academy's top 3 largest clubs.
+
+
+\vspace{0.1cm}
+
+\entry{Founder \& Lead Organizer --- Shady Side Academy Mathematics Olympiad \href{https://sites.google.com/view/ssamo-ssa-mathematics-olympiad/home}{(SSAMO)}}{2025-present}
+
+\desc{Founded SSA's first student-led olympiad in 2025. Over eight months, I built the contest website, created  problem sets, and assembled an organizing team that ran logistics and 3D-printed the awards. The contest drew 20 registrations and 12 competitors. I also wrote mock AMCs, designed a Problem of the Month page with complete solutions, and launched a public leaderboard in September 2026.}
+
+%\desc{Created Shady Side's first student-led olympiad competition in 2025, drawing 20 registrations and 12 competing participants. Over eight months, I built and maintained the contest website, curated the problem set, and assembled the organizing team that handled logistics and 3D-printed the awards. I also designed a Problem of the Month page with full solutions and wrote a complete 25-problem mock AMC 12, and launched a Problem of the Month leaderboard in September 2026.}
+
+%Created Shady Side's first student-led olympiad mathematics competition, with 20 registered students and 12 competing participants. Over eight months, I constructed and maintained the website, curated the problems, and selected students comprising the SSAMO Team that organized the logistics and 3D-printed the awards to host the first-ever SSA-hosted mathematics olympiad. The past year I designed a Problem of the Month (POTM, with solutions) page and wrote a complete 25-problem mock AMC 12 with full solutions. This year, I added a POTM Leaderboard system (starting September 2026) with the intention of growing out the team by writing both the A, B tests of AMC 10/12 as well as AIME mocks and even USA(J)MO mocks.
+
+\vspace{0.1cm}
+
+\entry{Shady Side Academy Math Department Associate}{2026-present}
+
+\desc{Appointed to collaborate directly with department faculty on curriculum expansion, academic infrastructure, and student mentorship. Helped design and implement a reliable peer-tutoring system integrated across course Canvas pages and posted department hours. Coordinated the department's guest speaker series, planning on bringing professors and well-known faces of the mathematical community to campus, and developing proof-based lecture materials for potential future departmental electives as well as curating mock quizzes/tests for various subjects.}
+
+\vspace{0.1cm}
+
+\entry{Pittsburgh Chinese School \href{https://www.pittsburgh-chinese-school.org/}{(PCS)}, \textcolor{copper}{225 hours}}{Regional \ $\cdot$ \ 2024-present}
+
+\desc{2-time recipient of the Gold Service Award. Served as teaching assistant for both language and ``Fun Math'' classes, 3 hours weekly across the school year, leading classroom discussions and readings, and grading assignments and quizzes. MCed the 2024 Spring Gala and graduation ceremony, was Youth Leader in the annual picnic, and organized canned-goods donations for a local food bank drive.}
+
+%2-time recipient of the Gold service award. Volunteered as a Language Teaching Assistant and the Cultural Math Class Teaching Assistant for 3 hours each week over the course of a regular school year. Helped grade homeworks, quizzes, and led classroom discussions and readings. Also MCed the Spring Gala Festival as well as the Graduating Ceremony in 2024. Finally, in conjunction with the Food Bank, organized and categorized canned-goods donations inside the Chinese School.
+
+\vspace{0.1cm}
+
+\entry{\href{https://www.davincimath.com/}{da Vinci Math} Tutor \& Teaching Assistant, \textcolor{copper}{27 hours}}{National \ $\cdot$ \ 2023-25}
+
+\desc{\href{https://www.davincimath.com/}{da Vinci Math} is a national online mathematics school. I led the weekly recitation and homework discussion, roughly an hour each week, being the teaching assistant for Introduction to Counting and Probability in 2023-24 and AP Calculus BC in 2024-25.}
+%
+%taught by Dr.\ Shi, who has coached me in competition math since sixth grade. 
+%running a course ladder from pre-algebra through AMC 10/12, AIME, and USAMO preparation, 
+
+%\desc{Served as a teaching assistant during the 2024-25 school year, leading the weekly recitation lectures and homework discussion, for around 1 hour each week. Helped students navigate through challenging coursework in the AP Calculus BC class.}
+
+\vspace{0.1cm}
+
+\entry{Greater Pittsburgh Community \href{https://pittsburghfoodbank.org/}{Food Bank}, \textcolor{copper}{9 hours}}{Regional \ $\cdot$ \ Summer 2025}
+
+%\vspace{-1.25em}
+
+%$ $\hfill \dt{Regional \ $\cdot$ \ summer 2025}
+
+\desc{Distributed food, fresh produce, and supplies to families facing food insecurity at local sites.}
+%Helped local food banks to serve the homeless and/or those in need of food, fresh produce, and supplies.
+
+%Over the course of 3 years, volunteered for the Greater Pittsburgh Community Food Bank, in conjunction with the Pittsburgh Chinese School for over 100+ hours. One weekend every two weeks, I headed down to local food banks to serve the homeless and/or those in need of food, fresh produce, and supplies.
+
+
+
+
+
+\end{document}

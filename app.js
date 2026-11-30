@@ -1,4 +1,20 @@
 (function () {
+  // GitHub Pages is case-sensitive and macOS isn't, so a photo saved as .JPG but
+  // linked as .jpg (or the other way around) only breaks once the site is live.
+  // If an image fails to load, try it once more with its extension's case flipped.
+  function retryCase(img) {
+    if (!img || img.tagName !== "IMG" || img.getAttribute("data-case-retry")) return;
+    var src = img.getAttribute("src") || "", m = /\.(jpe?g|png|gif|webp)(?=[?#]|$)/i.exec(src);
+    if (!m) return;
+    var ext = m[1], flip = ext === ext.toLowerCase() ? ext.toUpperCase() : ext.toLowerCase();
+    img.setAttribute("data-case-retry", "1");
+    img.setAttribute("src", src.slice(0, m.index + 1) + flip + src.slice(m.index + 1 + ext.length));
+  }
+  document.addEventListener("error", function (e) { retryCase(e.target); }, true);
+  [].forEach.call(document.images, function (img) {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) retryCase(img);
+  });
+
   // KaTeX (same delimiters as the original site; no SRI so the CDN loads cleanly)
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
