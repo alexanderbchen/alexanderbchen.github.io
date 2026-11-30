@@ -153,29 +153,32 @@
           </div>
         </div>
 
-        <div class="tl-finale" id="tl-finale" hidden aria-live="polite">
-          <div class="tl-finale-grid" aria-hidden="true"></div>
-          <div class="tl-finale-flash" aria-hidden="true"></div>
-          <div class="tl-finale-orbit tl-finale-orbit-a" aria-hidden="true"></div>
-          <div class="tl-finale-orbit tl-finale-orbit-b" aria-hidden="true"></div>
-          <div class="tl-finale-particles" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <div class="tl-finale-content">
-            <p class="tl-finale-kicker" id="tl-finale-kicker">YOU MADE IT THROUGH ALL 50</p>
-            <p class="tl-finale-pretitle">THE FINAL TALLY IS IN</p>
-            <div class="tl-finale-emblem" aria-hidden="true"><span>🍍</span></div>
-            <h3 class="tl-gameover"><span>GAME</span><span>OVER</span></h3>
-            <div class="tl-finale-score">
-              <strong id="tl-final-score">0 / 50</strong>
-              <p id="tl-final-line">Fifty questions. Ten rounds. One very specific fruit.</p>
+        <div class="tl-finale" id="tl-finale" hidden>
+          <button class="tl-ff" id="tl-ff" type="button">Skip the reveal</button>
+          <p class="tl-finale-kicker" id="tl-finale-kicker">You made it through all 50.</p>
+          <div class="tl-reveal" aria-hidden="true">
+            <div class="tl-reveal-card" id="tl-reveal-card">
+              <div class="tl-reveal-inner">
+                <div class="tl-reveal-back"></div>
+                <div class="tl-reveal-face">
+                  <span class="tl-ix"><b data-score>0</b><i>&hearts;&#xFE0E;</i></span>
+                  <span class="tl-reveal-main"><b data-score>0</b><small>of 50 lies caught</small></span>
+                  <span class="tl-ix tl-ix--flip"><b data-score>0</b><i>&hearts;&#xFE0E;</i></span>
+                </div>
+              </div>
             </div>
-            <div class="tl-final-bar" aria-hidden="true"><span></span></div>
-            <p class="tl-finale-footer">THE PINEAPPLE PROTOCOL IS NOW IN THE PUBLIC RECORD</p>
           </div>
-          <button class="tl-skip" id="tl-skip" type="button">Skip animation · open gallery <span aria-hidden="true">→</span></button>
+          <p class="tl-tally" id="tl-tally" aria-hidden="true"></p>
+          <div class="tl-finale-score" aria-live="polite">
+            <strong class="tl-sr" id="tl-final-score">0 / 50</strong>
+            <p id="tl-final-line">Fifty questions. Ten rounds. One very specific fruit.</p>
+          </div>
+          <div class="tl-spread" id="tl-spread" aria-hidden="true"></div>
+          <p class="tl-spread-key" id="tl-spread-key">Face up: the lies you caught. Face down: the ones that got you.</p>
+          <div class="tl-finale-actions" id="tl-finale-actions">
+            <button class="btn" id="tl-skip" type="button">Open the gallery</button>
+          </div>
+          <p class="tl-finale-footer">THE PINEAPPLE PROTOCOL IS NOW IN THE PUBLIC RECORD</p>
         </div>
 
         <div class="tl-gallery" id="tl-gallery" hidden>

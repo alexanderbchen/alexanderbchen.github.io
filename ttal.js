@@ -809,24 +809,179 @@
     }
   }
 
+  // ---- The finale: a card reveal ---------------------------------------------
+  // Your fifty answers are dealt onto the mat, one column per round. The lies you
+  // caught turn face up, the ones that fooled you stay face down, and the score
+  // is the card you were dealt. Clicking the mat or "Skip the reveal" jumps ahead.
+  var reveal = { anims: [], timers: [], running: false };
+  var revealEls = {
+    card: document.getElementById("tl-reveal-card"),
+    spread: document.getElementById("tl-spread"),
+    tally: document.getElementById("tl-tally"),
+    key: document.getElementById("tl-spread-key"),
+    actions: document.getElementById("tl-finale-actions"),
+    ff: document.getElementById("tl-ff")
+  };
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function stopReveal() {
+    reveal.timers.forEach(window.clearTimeout);
+    reveal.anims.forEach(function (anim) { try { anim.cancel(); } catch (error) {} });
+    reveal.timers = [];
+    reveal.anims = [];
+    reveal.running = false;
+    revealEls.tally.textContent = "";
+    els.finale.classList.remove("is-prep");
+    els.finale.classList.add("is-done");
+  }
+
+  function buildSpread() {
+    var cards = [];
+    revealEls.spread.textContent = "";
+    for (var r = 0; r < activeSets.length; r++) {
+      for (var q = 0; q < perRound; q++) {
+        var value = results[r][q];
+        var mini = document.createElement("span");
+        mini.className = "tl-mini" + (value === null ? " is-empty" : "");
+        mini.style.gridColumn = String(r + 1);
+        mini.style.gridRow = String(q + 1);
+        if (value !== null) {
+          var inner = document.createElement("span");
+          inner.className = "tl-mini-inner";
+          var back = document.createElement("span");
+          back.className = "tl-mini-back";
+          var face = document.createElement("span");
+          face.className = "tl-mini-face";
+          face.textContent = "\u2665\uFE0E";
+          inner.appendChild(back);
+          inner.appendChild(face);
+          mini.appendChild(inner);
+        }
+        revealEls.spread.appendChild(mini);
+        cards.push({ el: mini, dealt: value !== null, caught: value === true });
+      }
+    }
+    return cards;
+  }
+
+  function playReveal(cards) {
+    var caught = cards.filter(function (c) { return c.caught; });
+    var dealt = cards.filter(function (c) { return c.dealt; });
+    var anims = reveal.anims;
+    var timers = reveal.timers;
+    els.finale.classList.remove("is-done");
+
+    function settle() {
+      caught.forEach(function (c) { c.el.classList.add("is-up"); });
+      revealEls.card.classList.add("is-up");
+      els.finale.classList.remove("is-prep");
+    }
+
+    if (prefersReducedMotion() || !revealEls.card.animate) {
+      settle();
+      els.finale.classList.add("is-done");
+      return;
+    }
+
+    reveal.running = true;
+    var mat = revealEls.card.getBoundingClientRect();
+    var ox = mat.left + mat.width / 2;
+    var oy = mat.top + mat.height / 2;
+    var dealStep = Math.min(26, 1300 / Math.max(1, dealt.length));
+
+    // 1. Deal every answered question from the face-down card at the top.
+    dealt.forEach(function (c, i) {
+      var box = c.el.getBoundingClientRect();
+      var dx = ox - (box.left + box.width / 2);
+      var dy = oy - (box.top + box.height / 2);
+      var spin = (i % 2 ? 1 : -1) * (5 + (i * 7) % 11);
+      anims.push(c.el.animate([
+        { transform: "translate(" + dx + "px," + dy + "px) rotate(" + spin + "deg) scale(.5)", opacity: 0 },
+        { opacity: 1, offset: 0.2 },
+        { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1 }
+      ], { duration: 540, delay: 220 + i * dealStep, easing: "cubic-bezier(.2,.75,.25,1)", fill: "both" }));
+    });
+
+    // 2. Turn over the lies you caught, one round at a time, counting as they land.
+    var flipStart = 220 + dealt.length * dealStep + 540 + 140;
+    var flipStep = Math.min(62, 1300 / Math.max(1, caught.length));
+    caught.forEach(function (c, k) {
+      var at = flipStart + k * flipStep;
+      anims.push(c.el.querySelector(".tl-mini-inner").animate(
+        [{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }],
+        { duration: 420, delay: at, easing: "cubic-bezier(.3,.7,.2,1)", fill: "both" }));
+      timers.push(window.setTimeout(function () {
+        revealEls.tally.textContent = "Lies caught: " + (k + 1);
+      }, at + 200));
+    });
+
+    // 3. The big card lifts and turns over: that's your score.
+    var bigAt = flipStart + Math.max(0, caught.length - 1) * flipStep + 420 + 280;
+    anims.push(revealEls.card.animate([
+      { transform: "translateY(0) scale(1)" },
+      { transform: "translateY(-14px) scale(1.07)", offset: 0.45 },
+      { transform: "translateY(0) scale(1)" }
+    ], { duration: 860, delay: bigAt, easing: "cubic-bezier(.3,.6,.2,1)" }));
+    anims.push(revealEls.card.querySelector(".tl-reveal-inner").animate(
+      [{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }],
+      { duration: 860, delay: bigAt, easing: "cubic-bezier(.55,0,.2,1)", fill: "both" }));
+
+    // 4. Then the verdict, the legend, and the way out.
+    [els.finalLine, revealEls.key, revealEls.actions].forEach(function (el, j) {
+      anims.push(el.animate(
+        [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+        { duration: 420, delay: bigAt + 700 + j * 120, easing: "ease-out", fill: "both" }));
+    });
+    timers.push(window.setTimeout(function () {
+      revealEls.tally.textContent = "";
+      reveal.running = false;
+      els.finale.classList.add("is-done");
+    }, bigAt + 1200));
+
+    // The animations above hold the starting frame, so the final state can be set right away.
+    settle();
+  }
+
+  // If the mat starts partly off screen, scroll it up under the nav so the deal is seen.
+  function bringFinaleIntoView() {
+    var nav = document.querySelector(".nav");
+    var offset = (nav ? nav.getBoundingClientRect().height : 0) + 12;
+    var box = root.getBoundingClientRect();
+    if (box.top >= offset && box.bottom <= window.innerHeight) return;
+    var top = window.pageYOffset + box.top - offset;
+    try { window.scrollTo({ top: top, behavior: prefersReducedMotion() ? "auto" : "smooth" }); }
+    catch (error) { window.scrollTo(0, top); }
+  }
+
   function showFinale(wasSkipped) {
     window.clearTimeout(finaleTimer);
+    stopReveal();
     skippedToEnd = Boolean(wasSkipped);
     els.play.hidden = true;
     els.gallery.hidden = true;
     els.finale.hidden = false;
+    bringFinaleIntoView();
     els.finalScore.textContent = correctCount + " / 50";
+    Array.prototype.forEach.call(els.finale.querySelectorAll("[data-score]"), function (el) {
+      el.textContent = String(correctCount);
+    });
     if (skippedToEnd) {
-      els.finaleKicker.textContent = "YOU CALLED IT EARLY. RESPECT.";
+      els.finaleKicker.textContent = "You called it early. Respect.";
       els.finalLine.textContent = "You answered " + answeredCount + " of 50 before heading for the credits. The rest are waiting in the question gallery.";
+      revealEls.key.textContent = "Face up: the lies you caught. Face down: the ones that got you. Empty: still waiting for you.";
     } else {
-      els.finaleKicker.textContent = "YOU MADE IT THROUGH ALL 50";
+      els.finaleKicker.textContent = "You made it through all 50.";
       els.finalLine.textContent = verdict(correctCount);
+      revealEls.key.textContent = "Face up: the lies you caught. Face down: the ones that got you.";
     }
     root.classList.remove("is-playing", "is-gallery");
     root.classList.add("is-finale");
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    finaleTimer = window.setTimeout(showGallery, reduced ? 250 : 9600);
+    els.finale.classList.add("is-prep");
+    var cards = buildSpread();
+    window.requestAnimationFrame(function () { playReveal(cards); });
     focusSafely(els.skip);
   }
 
@@ -905,6 +1060,7 @@
 
   function showGallery() {
     window.clearTimeout(finaleTimer);
+    stopReveal();
     els.finale.hidden = true;
     els.gallery.hidden = false;
     root.classList.remove("is-finale");
@@ -926,6 +1082,7 @@
 
   function replay() {
     window.clearTimeout(finaleTimer);
+    stopReveal();
     sessionNumber += 1;
     root.classList.remove("is-finale", "is-gallery");
     root.classList.add("is-playing");
@@ -990,6 +1147,10 @@
 
   els.skipGame.addEventListener("click", finishEarly);
   els.skip.addEventListener("click", showGallery);
+  revealEls.ff.addEventListener("click", stopReveal);
+  els.finale.addEventListener("click", function (event) {
+    if (reveal.running && !event.target.closest("button")) stopReveal();
+  });
   els.replay.addEventListener("click", replay);
   els.questionTab.addEventListener("click", function () { setGalleryTab("questions"); });
   els.photoTab.addEventListener("click", function () { setGalleryTab("photos"); });
