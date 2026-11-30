@@ -5,7 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Interests — Alexander B. Chen</title>
-<meta name="description" content="Outside mathematics: piano, swimming, skiing, soccer, travel, twenty rounds of two truths and a lie, and more — by Alexander B. Chen." />
+<meta name="description" content="Outside mathematics: piano, swimming, skiing, soccer, travel, fifty questions of two truths and a lie, and more — by Alexander B. Chen." />
 <meta name="theme-color" content="#f6f7f4" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -93,197 +93,145 @@
       <span class="sec-mark-rule" aria-hidden="true"></span>
     </div>
     <div class="sec-content">
-      <p>Twenty questions people actually ask me, each answered with two truths and a lie. Find the lie.</p>
+      <p>Ten rounds of five. Two truths, one lie, and a fruit that has no business being this important. Find the lie.</p>
       <div class="tl" id="tl">
-        <div class="tl-top"><span id="tl-round">Round 1 of 20</span><span id="tl-score">Lies spotted: 0</span></div>
+        <div class="tl-play" id="tl-play">
+          <div class="tl-top">
+            <div class="tl-round-meta">
+              <span class="tl-overline tl-round-label" id="tl-round-label">ROUND 01 / 10</span>
+              <span class="tl-set-title" id="tl-set-title">The Ross welcome committee</span>
+            </div>
+            <div class="tl-counter-wrap">
+              <span class="tl-counter-label">QUESTION</span>
+              <strong class="tl-counter" id="tl-counter">01 / 50</strong>
+            </div>
+          </div>
+          <div class="tl-meter" role="progressbar" aria-label="Game progress" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="tl-meter">
+            <span id="tl-meter-fill"></span>
+          </div>
+          <div class="tl-scoreline">
+            <span id="tl-answered">0 / 50 answered</span>
+            <strong id="tl-score">0 right</strong>
+          </div>
+          <div class="tl-utility-row">
+            <span class="tl-utility-note">No lifelines. One suspicious pineapple.</span>
+            <button class="tl-skip-game" id="tl-skip-game" type="button">Skip to end <span aria-hidden="true">↗</span></button>
+          </div>
 
-        <div class="tl-round" data-why="Ronaldo was the lie. I&rsquo;m an unapologetic Messi guy, and I&rsquo;ve followed Pep Guardiola from Barcelona all the way to Manchester City.">
-          <p class="tl-q">&ldquo;Messi or Ronaldo?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 1: Messi or Ronaldo?">
-            <button class="tl-opt" type="button"><span class="tl-text">I played soccer from about five until nine, when swimming won.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">I&rsquo;ll rearrange a whole day around a match, then have loud opinions about the substitutions.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;m a Ronaldo guy, through and through.</span><span class="tl-tag"></span></button>
+          <div class="tl-question-panel" id="tl-question-panel">
+            <p class="tl-q" id="tl-q">The welcome sign</p>
+            <div class="tl-opts" id="tl-options" role="group" aria-labelledby="tl-q"></div>
+            <p class="tl-why" id="tl-why" aria-live="polite"></p>
+            <div class="tl-actions">
+              <button class="btn" id="tl-next" type="button" hidden>Next question</button>
+            </div>
           </div>
-          <p class="tl-static">Ronaldo was the lie. I&rsquo;m an unapologetic Messi guy, and I&rsquo;ve followed Pep Guardiola from Barcelona all the way to Manchester City.</p>
-        </div>
-        <div class="tl-round" data-why="The first trick was the lie. The double lift was visible from space, the triple was a war crime, and I decided my hands had the dexterity of a polite raccoon.">
-          <p class="tl-q">&ldquo;Is the magic real?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 2: Is the magic real?">
-            <button class="tl-opt" type="button"><span class="tl-text">When kids at Chinese school ask whether I&rsquo;m just doing math at them, the honest answer is yes.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">When a problem beats us in the math room, I pull out a deck for ten minutes off.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">My very first card trick, at thirteen, went off without a hitch.</span><span class="tl-tag"></span></button>
+
+          <div class="tl-surprise" id="tl-surprise" hidden aria-live="polite">
+            <p class="tl-overline" id="tl-surprise-kicker">UNEXPECTED INTERRUPTION</p>
+            <h3 id="tl-surprise-title">A surprise.</h3>
+            <p class="tl-surprise-copy" id="tl-surprise-copy"></p>
+            <div class="tl-surprise-choices" id="tl-surprise-choices"></div>
+            <p class="tl-surprise-reveal" id="tl-surprise-reveal"></p>
+            <button class="btn" id="tl-surprise-continue" type="button" hidden>Back to the evidence</button>
           </div>
-          <p class="tl-static">The first trick was the lie. The double lift was visible from space, the triple was a war crime, and I decided my hands had the dexterity of a polite raccoon.</p>
-        </div>
-        <div class="tl-round" data-why="The pool was the lie. There&rsquo;s almost always been a black line to follow before school, and a hard morning set makes the rest of the day feel easy.">
-          <p class="tl-q">&ldquo;Morning person or night owl?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 3: Morning person or night owl?">
-            <button class="tl-opt" type="button"><span class="tl-text">I set alarms on purpose just to catch sunrises.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">The best sunrise I&rsquo;ve ever seen, I watched from above the clouds.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;ve never once had swim practice before school.</span><span class="tl-tag"></span></button>
+
+          <div class="tl-break" id="tl-break" hidden>
+            <p class="tl-overline">ROUND COMPLETE</p>
+            <h3 id="tl-break-title">One round down.</h3>
+            <p id="tl-break-copy"></p>
+            <div class="tl-break-dots" id="tl-break-dots" aria-hidden="true"></div>
+            <button class="btn" id="tl-continue" type="button">Next round</button>
           </div>
-          <p class="tl-static">The pool was the lie. There&rsquo;s almost always been a black line to follow before school, and a hard morning set makes the rest of the day feel easy.</p>
-        </div>
-        <div class="tl-round" data-why="Curfew was the lie. It was a check-in, not a lock: check in, wait a respectable amount of time, go back out for ice cream. I got caught once or twice.">
-          <p class="tl-q">&ldquo;What&rsquo;s math camp like at 2 a.m.?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 4: What&rsquo;s math camp like at 2 a.m.?">
-            <button class="tl-opt" type="button"><span class="tl-text">A professor once lectured a few of us on quadratic reciprocity until four in the morning, and nobody left.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">We ate instant ramen with silverware smuggled out of the dining hall, since our spoons vanished in week one and never came back.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I never once broke curfew at Ross.</span><span class="tl-tag"></span></button>
+
+          <div class="tl-track-wrap">
+            <div class="tl-track-labels">
+              <span>THE 50-QUESTION SCORECARD</span>
+              <span><i class="tl-key-dot right"></i> right <i class="tl-key-dot wrong"></i> missed</span>
+            </div>
+            <div class="tl-track" id="tl-track" aria-label="Ten rounds of five questions"></div>
           </div>
-          <p class="tl-static">Curfew was the lie. It was a check-in, not a lock: check in, wait a respectable amount of time, go back out for ice cream. I got caught once or twice.</p>
-        </div>
-        <div class="tl-round" data-why="The first year was the lie. Switching felt like betraying my first pick, so I refused for years and watched my dad eat my Twix, until I finally listed every case and saw that switching wins two times in three.">
-          <p class="tl-q">&ldquo;Any family lore?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 5: Any family lore?">
-            <button class="tl-opt" type="button"><span class="tl-text">Every Halloween, my dad ran the Monty Hall game on me with three pumpkin buckets: one Twix, two Almond Joys.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">My dad once spun a full 360 on the highway over Thanksgiving.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I figured out you should always switch the very first year.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The first year was the lie. Switching felt like betraying my first pick, so I refused for years and watched my dad eat my Twix, until I finally listed every case and saw that switching wins two times in three.</p>
-        </div>
-        <div class="tl-round" data-why="The clean record was the lie. At Whistler I bombed a run called The Saddle at what felt like eighty miles an hour, lost it, and crashed about as hard as I ever have.">
-          <p class="tl-q">&ldquo;Ever gotten hurt doing something dumb?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 6: Ever gotten hurt doing something dumb?">
-            <button class="tl-opt" type="button"><span class="tl-text">I got a black eye at Ross from a game of Among Us.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">I once skied Jackson Hole with a cast on my left elbow.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;ve never wiped out badly on skis.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The clean record was the lie. At Whistler I bombed a run called The Saddle at what felt like eighty miles an hour, lost it, and crashed about as hard as I ever have.</p>
-        </div>
-        <div class="tl-round" data-why="Bored was the lie. It honestly doesn&rsquo;t get boring. Every morning in the water is a slightly different version of me showing up, and I like who that turns me into.">
-          <p class="tl-q">&ldquo;Doesn&rsquo;t swimming get boring?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 7: Doesn&rsquo;t swimming get boring?">
-            <button class="tl-opt" type="button"><span class="tl-text">I&rsquo;ve been in the water since I was five, around when I first sat down at a piano.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">Relays are the part of swimming I&rsquo;d never trade.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">Staring at the bottom of a pool for two hours bores me to tears.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">Bored was the lie. It honestly doesn&rsquo;t get boring. Every morning in the water is a slightly different version of me showing up, and I like who that turns me into.</p>
-        </div>
-        <div class="tl-round" data-why="Easy was the lie. A teacher once told me to stop trying because I&rsquo;d never make the AIME. I wasn&rsquo;t fast, just very hard to discourage for long.">
-          <p class="tl-q">&ldquo;Did math always come easily?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 8: Did math always come easily?">
-            <button class="tl-opt" type="button"><span class="tl-text">An older student named Peter dragged me into Math Club by dissecting a 3Blue1Brown video.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">I started competition math in sixth grade.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">Math has always come easily to me.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">Easy was the lie. A teacher once told me to stop trying because I&rsquo;d never make the AIME. I wasn&rsquo;t fast, just very hard to discourage for long.</p>
-        </div>
-        <div class="tl-round" data-why="Birthdays were the lie. Every birthday got a cake carried across the whole dining hall.">
-          <p class="tl-q">&ldquo;Are you a snack person?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 9: Are you a snack person?">
-            <button class="tl-opt" type="button"><span class="tl-text">When the dining hall cookies came out warm, I took a plate of them, not a cookie, on principle.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">My dorm desk turned into a snack drawer and never went back.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">Nobody made a fuss about birthdays at Ross.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">Birthdays were the lie. Every birthday got a cake carried across the whole dining hall.</p>
-        </div>
-        <div class="tl-round" data-why="The first trip was the lie. I spent all of it in a permanent pizza wedge at Mount Snow, falling over on the flat parts, and loved it anyway.">
-          <p class="tl-q">&ldquo;Were you always good at skiing?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 10: Were you always good at skiing?">
-            <button class="tl-opt" type="button"><span class="tl-text">Skiing is the one thing I do that I don&rsquo;t keep score of.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">Some of my best days ever were in Utah powder so deep I could barely see my own skis.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">On my very first ski trip, I skipped the bunny hill and went straight to parallel turns.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The first trip was the lie. I spent all of it in a permanent pizza wedge at Mount Snow, falling over on the flat parts, and loved it anyway.</p>
-        </div>
-        <div class="tl-round" data-why="The counselor was the lie. It was Steven, who figured everyone&rsquo;s been through something worth writing about.">
-          <p class="tl-q">&ldquo;Why&rsquo;d you start a blog?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 11: Why&rsquo;d you start a blog?">
-            <button class="tl-opt" type="button"><span class="tl-text">My friend Steven talked me into writing about my life in public.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">On Substack, I go by &ldquo;alecks.&rdquo;</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">A college counselor told me a blog would look good on applications.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The counselor was the lie. It was Steven, who figured everyone&rsquo;s been through something worth writing about.</p>
-        </div>
-        <div class="tl-round" data-why="The red pen was the lie. I&rsquo;d never gotten a redo in my life. Then I got twenty on my first problem set.">
-          <p class="tl-q">&ldquo;How did your first week at Ross go?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 12: How did your first week at Ross go?">
-            <button class="tl-opt" type="button"><span class="tl-text">The directions on move-in day were a sheet of printer paper taped to the pavement, with an arrow drawn on it.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">Looking back, my first-week proofs were opinions with equations in them.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;d gotten plenty of redos before Ross, so the red pen didn&rsquo;t faze me.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The red pen was the lie. I&rsquo;d never gotten a redo in my life. Then I got twenty on my first problem set.</p>
-        </div>
-        <div class="tl-round" data-why="The Great Wall was the lie. China&rsquo;s the place I keep going back to: family, food, the Great Wall, and a train north to Harbin.">
-          <p class="tl-q">&ldquo;Where have you traveled?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 13: Where have you traveled?">
-            <button class="tl-opt" type="button"><span class="tl-text">I&rsquo;ve been to five countries: the US, Canada, Mexico, China, and Japan.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">Japan is the place I can most picture living someday.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;ve never seen the Great Wall in person.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The Great Wall was the lie. China&rsquo;s the place I keep going back to: family, food, the Great Wall, and a train north to Harbin.</p>
-        </div>
-        <div class="tl-round" data-why="The quick study was the lie. Twelve years in, I&rsquo;m still fighting Liszt&rsquo;s sixth Paganini &eacute;tude on one side and the first movement of Grieg&rsquo;s sonata on the other.">
-          <p class="tl-q">&ldquo;Do you actually practice piano?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 14: Do you actually practice piano?">
-            <button class="tl-opt" type="button"><span class="tl-text">My mood follows whatever piece I&rsquo;m practicing that week.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">At Ross I practiced most days on an old upright with keys the color of weak tea and one dead key.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;ve never been stuck on a piece for more than a week.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The quick study was the lie. Twelve years in, I&rsquo;m still fighting Liszt&rsquo;s sixth Paganini &eacute;tude on one side and the first movement of Grieg&rsquo;s sonata on the other.</p>
-        </div>
-        <div class="tl-round" data-why="The trophy was the lie. It was a cheap one, played for on a pitch in Ohio, and it only made me love the game more.">
-          <p class="tl-q">&ldquo;Any soccer stories?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 15: Any soccer stories?">
-            <button class="tl-opt" type="button"><span class="tl-text">I organized a full World Cup at a math camp, with everyone sorted into national teams.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">I talked my Ross counselor into soccer, a sport he found boring.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">Our World Cup trophy was the real deal, engraved and everything.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The trophy was the lie. It was a cheap one, played for on a pitch in Ohio, and it only made me love the game more.</p>
-        </div>
-        <div class="tl-round" data-why="The console was the lie. Open it and there&rsquo;s a note waiting for whoever&rsquo;s curious enough to look.">
-          <p class="tl-q">&ldquo;What&rsquo;s this website hiding?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 16: What&rsquo;s this website hiding?">
-            <button class="tl-opt" type="button"><span class="tl-text">There&rsquo;s a deck of cards hidden somewhere on this site.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">My timeline page is laid out as a full 52-card deck.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">The browser console on this site is completely empty.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The console was the lie. Open it and there&rsquo;s a note waiting for whoever&rsquo;s curious enough to look.</p>
-        </div>
-        <div class="tl-round" data-why="The secrecy was the lie. The moment someone asks why it works, I stop doing magic and start doing math. The proof is short enough to ruin the trick, which I think is the best thing a trick can have.">
-          <p class="tl-q">&ldquo;What&rsquo;s your favorite card trick?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 17: What&rsquo;s your favorite card trick?">
-            <button class="tl-opt" type="button"><span class="tl-text">My favorite trick runs on a theorem: deal part of an alternating red-black deck into a pile, riffle the two packets together once, and every pair still splits red and black.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">These days I can finally do a double lift that looks like one card.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;ll never explain how a trick works, even to friends.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The secrecy was the lie. The moment someone asks why it works, I stop doing magic and start doing math. The proof is short enough to ruin the trick, which I think is the best thing a trick can have.</p>
-        </div>
-        <div class="tl-round" data-why="The goodbye letter was the lie. Everyone at Ross writes them, and in one of mine I worked out that six weeks came to about 720 hours: two school years of friendship.">
-          <p class="tl-q">&ldquo;How do you handle big feelings?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 18: How do you handle big feelings?">
-            <button class="tl-opt" type="button"><span class="tl-text">When something&rsquo;s too big to sit inside, I do arithmetic on it.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">When I need to think something through, I swim laps or go skiing.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">I&rsquo;ve never written anyone a goodbye letter.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The goodbye letter was the lie. Everyone at Ross writes them, and in one of mine I worked out that six weeks came to about 720 hours: two school years of friendship.</p>
-        </div>
-        <div class="tl-round" data-why="The first try was the lie. It took four, because nobody could hold a pose.">
-          <p class="tl-q">&ldquo;Is math camp as serious as it sounds?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 19: Is math camp as serious as it sounds?">
-            <button class="tl-opt" type="button"><span class="tl-text">At least one of the end-of-camp talks was a slide that just said BREAKING NEWS in a red box.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">Our family meetings were supposed to be ten-minute check-ins and kept turning into Galois theory on a whiteboard nobody asked for.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">Our group photo came out perfect on the first try.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">The first try was the lie. It took four, because nobody could hold a pose.</p>
-        </div>
-        <div class="tl-round" data-why="Sleeping in was the lie. Saturdays meant music theory and history classes on the Carnegie Mellon campus, and I&rsquo;m an early riser anyway.">
-          <p class="tl-q">&ldquo;What were your weekends like growing up?&rdquo;</p>
-          <div class="tl-opts" role="group" aria-label="Round 20: What were your weekends like growing up?">
-            <button class="tl-opt" type="button"><span class="tl-text">I spent nine years of weekends at Chinese school.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button"><span class="tl-text">I started piano at five, on a bench built for someone much taller.</span><span class="tl-tag"></span></button>
-            <button class="tl-opt" type="button" data-lie><span class="tl-text">Saturdays were for sleeping in.</span><span class="tl-tag"></span></button>
-          </div>
-          <p class="tl-static">Sleeping in was the lie. Saturdays meant music theory and history classes on the Carnegie Mellon campus, and I&rsquo;m an early riser anyway.</p>
         </div>
 
-        <p class="tl-why" id="tl-why" aria-live="polite"></p>
-        <div class="tl-actions"><button class="btn" id="tl-next" type="button" hidden>Next round</button></div>
-        <div class="tl-end" id="tl-end" hidden>
-          <p id="tl-end-msg" aria-live="polite"></p>
-          <button class="btn ghost" id="tl-again" type="button">Play again</button>
+        <div class="tl-finale" id="tl-finale" hidden aria-live="polite">
+          <div class="tl-finale-grid" aria-hidden="true"></div>
+          <div class="tl-finale-flash" aria-hidden="true"></div>
+          <div class="tl-finale-orbit tl-finale-orbit-a" aria-hidden="true"></div>
+          <div class="tl-finale-orbit tl-finale-orbit-b" aria-hidden="true"></div>
+          <div class="tl-finale-particles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="tl-finale-content">
+            <p class="tl-finale-kicker" id="tl-finale-kicker">YOU MADE IT THROUGH ALL 50</p>
+            <p class="tl-finale-pretitle">THE FINAL TALLY IS IN</p>
+            <div class="tl-finale-emblem" aria-hidden="true"><span>🍍</span></div>
+            <h3 class="tl-gameover"><span>GAME</span><span>OVER</span></h3>
+            <div class="tl-finale-score">
+              <strong id="tl-final-score">0 / 50</strong>
+              <p id="tl-final-line">Fifty questions. Ten rounds. One very specific fruit.</p>
+            </div>
+            <div class="tl-final-bar" aria-hidden="true"><span></span></div>
+            <p class="tl-finale-footer">THE PINEAPPLE PROTOCOL IS NOW IN THE PUBLIC RECORD</p>
+          </div>
+          <button class="tl-skip" id="tl-skip" type="button">Skip animation · open gallery <span aria-hidden="true">→</span></button>
         </div>
+
+        <div class="tl-gallery" id="tl-gallery" hidden>
+          <div class="tl-gallery-head">
+            <p class="tl-overline">THE END IS ONLY THE INDEX</p>
+            <h3>Choose your gallery.</h3>
+            <p>All fifty questions, all the answers, and the Ross photo roll. The question gallery is the main event; the photos are the director's cut.</p>
+          </div>
+          <div class="tl-gallery-tabs" role="tablist" aria-label="Choose a gallery">
+            <button class="tl-gallery-tab is-active" id="tl-tab-questions" type="button" role="tab" aria-selected="true" aria-controls="tl-question-gallery">Question gallery <span>50</span></button>
+            <button class="tl-gallery-tab" id="tl-tab-photos" type="button" role="tab" aria-selected="false" aria-controls="tl-photo-gallery-panel">Photo gallery <span>09</span></button>
+          </div>
+
+          <section class="tl-question-gallery" id="tl-question-gallery" role="tabpanel" aria-labelledby="tl-tab-questions">
+            <div class="tl-question-gallery-tools">
+              <p>Open any card to see the three statements, find the lie, and read the footnote.</p>
+              <div class="tl-gallery-tool-buttons">
+                <button class="tl-text-button" id="tl-toggle-all" type="button">Open all answers</button>
+                <button class="tl-text-button" id="tl-surprise-me" type="button">Surprise me ↗</button>
+              </div>
+            </div>
+            <div class="tl-question-gallery-grid" id="tl-question-gallery-grid"></div>
+          </section>
+
+          <section class="tl-photo-gallery-panel" id="tl-photo-gallery-panel" role="tabpanel" aria-labelledby="tl-tab-photos" hidden>
+            <div class="tl-gallery-head tl-photo-gallery-head">
+              <p class="tl-overline">SIX WEEKS IN OHIO</p>
+              <h3>The Ross photo roll</h3>
+              <p>Most of these questions came from six weeks in Ohio. Here are a few of the places, people, and decisions that made it what it was.</p>
+            </div>
+            <div class="tl-photo-grid">
+              <figure class="tl-photo"><img src="img/ross/ross1.jpg" width="911" height="1600" loading="lazy" alt="A handwritten Welcome to Ross sign taped to the pavement outside a building entrance." /><figcaption>The official signage.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross7.JPG" width="1200" height="1600" loading="lazy" alt="Open desk drawers filled with instant ramen, beef jerky, and snacks." /><figcaption>The desk became a snack drawer. It never went back.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross17.JPG" width="1206" height="904" loading="lazy" alt="Two friends sitting by a wall of tall windows with trees and sunlight outside." /><figcaption>The good spot.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross21.JPG" width="1200" height="1600" loading="lazy" alt="Two ice cream cones held up outside at night in a parking lot." /><figcaption>The reason for most of the sneaking.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross28.JPG" width="1206" height="904" loading="lazy" alt="Five friends standing together in a parking lot at night with fireworks behind them." /><figcaption>Best seats in Westerville.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross15.JPG" width="1206" height="904" loading="lazy" alt="A group selfie of friends working at a table in a lounge with tall arched windows." /><figcaption>Working, allegedly.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross35.JPG" width="1206" height="904" loading="lazy" alt="Four friends crowded into a selfie on a shaded path between campus lawns." /><figcaption>Same walk, different day.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross26.JPG" width="1200" height="1600" loading="lazy" alt="A night selfie of two people leaning together on a campus path." /><figcaption>Somewhere in week four.</figcaption></figure>
+              <figure class="tl-photo"><img src="img/ross/ross41.JPG" width="1206" height="904" loading="lazy" alt="Three friends standing on a campus path at sunset with orange sky behind the trees." /><figcaption>One of the last mornings.</figcaption></figure>
+            </div>
+            <div class="tl-pineapple-note">
+              <span class="tl-pineapple-mark" aria-hidden="true">🍍</span>
+              <div>
+                <p class="tl-overline">THE PINEAPPLE PROTOCOL</p>
+                <p>One word, from a very patient group of friends: a gentle reminder that my girlfriend and I were not the only two people at the table.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="tl-gallery-actions">
+            <button class="btn" id="tl-replay" type="button">Play all 50 again</button>
+            <a class="tl-full-story" href="ross-full-experience.html">Read the full Ross story &rarr;</a>
+          </div>
+        </div>
+        <noscript><p class="tl-noscript">This little game needs JavaScript. The rest of the <a href="ross-full-experience.html">Ross story</a> is still here.</p></noscript>
       </div>
     </div>
   </div></div></div>
@@ -302,77 +250,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="app.js"></script>
-<script>
-(function () {
-  var root = document.getElementById("tl");
-  if (!root) return;
-  var rounds = [].slice.call(root.querySelectorAll(".tl-round"));
-  var roundEl = document.getElementById("tl-round"), scoreEl = document.getElementById("tl-score");
-  var why = document.getElementById("tl-why"), next = document.getElementById("tl-next");
-  var end = document.getElementById("tl-end"), endMsg = document.getElementById("tl-end-msg"), again = document.getElementById("tl-again");
-  var cur = 0, score = 0, answered = false;
-  function opts(r) { return [].slice.call(r.querySelectorAll(".tl-opt")); }
-  function shuffle(r) {
-    var o = opts(r), box = r.querySelector(".tl-opts");
-    for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; }
-    o.forEach(function (b) { box.appendChild(b); });
-  }
-  function reset(r) {
-    opts(r).forEach(function (b) { b.disabled = false; b.classList.remove("is-lie", "is-true", "is-pick"); b.querySelector(".tl-tag").textContent = ""; });
-  }
-  function show(i) {
-    rounds.forEach(function (r, k) { r.hidden = k !== i; });
-    roundEl.textContent = "Round " + (i + 1) + " of " + rounds.length;
-    scoreEl.textContent = "Lies spotted: " + score;
-    why.textContent = ""; next.hidden = true; answered = false;
-  }
-  function verdict(s) {
-    var r = s / rounds.length;
-    if (r === 1) return "A perfect score. Either we\u2019ve met, or you\u2019d be dangerous at a card table.";
-    if (r >= 0.8) return "Either we\u2019ve met, or you\u2019d be dangerous at a card table.";
-    if (r >= 0.5) return "Solid. The ones that slipped past you were good lies, honestly.";
-    return "The lies won this time. In fairness, misdirection is kind of my thing.";
-  }
-  root.addEventListener("click", function (ev) {
-    var pick = ev.target.closest(".tl-opt");
-    if (!pick || answered) return;
-    var r = rounds[cur], lie = r.querySelector(".tl-opt[data-lie]");
-    answered = true;
-    opts(r).forEach(function (b) {
-      var isLie = b === lie;
-      b.classList.add(isLie ? "is-lie" : "is-true"); b.disabled = true;
-      b.querySelector(".tl-tag").textContent = isLie ? "lie" : "true";
-    });
-    pick.classList.add("is-pick");
-    var hit = pick === lie; if (hit) score++;
-    scoreEl.textContent = "Lies spotted: " + score;
-    why.textContent = (hit ? "Got it. " : "Nope, that one\u2019s true. ") + r.getAttribute("data-why");
-    next.textContent = cur === rounds.length - 1 ? "See how you did" : "Next round";
-    next.hidden = false;
-    try { next.focus({ preventScroll: true }); } catch (e) { next.focus(); }
-  });
-  next.addEventListener("click", function () {
-    if (cur < rounds.length - 1) {
-      cur++; show(cur);
-      try { opts(rounds[cur])[0].focus({ preventScroll: true }); } catch (e) {}
-      return;
-    }
-    rounds.forEach(function (r) { r.hidden = true; });
-    why.textContent = ""; next.hidden = true;
-    roundEl.textContent = "All " + rounds.length + " rounds";
-    endMsg.textContent = "You spotted " + score + " of " + rounds.length + ". " + verdict(score);
-    end.hidden = false;
-    try { again.focus({ preventScroll: true }); } catch (e) {}
-  });
-  again.addEventListener("click", function () {
-    end.hidden = true; score = 0; cur = 0;
-    rounds.forEach(function (r) { reset(r); shuffle(r); });
-    show(0);
-    try { opts(rounds[0])[0].focus({ preventScroll: true }); } catch (e) {}
-  });
-  rounds.forEach(shuffle);
-  show(0);
-})();
-</script>
+<script src="ttal.js"></script>
+
 </body>
 </html>
